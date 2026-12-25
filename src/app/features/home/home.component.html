@@ -1,4 +1,3 @@
-
 <!-- =========================================
      HERO SECTION — QOVEX DIGITAL GLOBE
 ========================================= -->
@@ -11,9 +10,7 @@
     muted
     loop
     playsinline
-    webkit-playsinline
-    preload="auto"
-    disablepictureinpicture
+    preload="metadata"
     aria-hidden="true"
   >
     <source src="/assets/qovexHeroVideo.mp4" type="video/mp4" />
@@ -24,22 +21,13 @@
 
   <div class="hero-inner">
 
-    <div class="eyebrow">
-      Digital solutions for ambitious businesses
-    </div>
-
     <h1>
-      IT Consulting &amp; Software Development Company in India for Digital Transformation
-      <br>
-      <em></em>
+      Engineering digital
+      <em>advantage.</em>
     </h1>
 
     <p class="hero-copy">
-      QOVEX INFOTECH helps businesses modernize their operations through
-      custom software development, enterprise technology, intelligent
-      automation and scalable digital solutions. We combine strategic
-      thinking with reliable engineering to simplify complex challenges,
-      improve business efficiency and support long-term growth.
+      QOVEX INFOTECH helps businesses modernize their operations through custom software development, enterprise technology, intelligent automation and scalable digital solutions. We combine strategic thinking with reliable engineering to simplify complex challenges, improve business efficiency and support long-term growth.
     </p>
 
     <div class="hero-actions">
@@ -68,9 +56,7 @@
 
 <section class="intro">
 
-  <div class="intro-kicker">
-    01 — WHO WE ARE
-  </div>
+  <div class="intro-kicker">01 — WHO WE ARE</div>
 
   <div>
 
@@ -103,7 +89,7 @@
 
 
 <!-- =========================================
-     SERVICES SECTION — 8 SERVICES
+     SERVICES SECTION
 ========================================= -->
 
 <section id="services" class="services section-pad">
@@ -112,234 +98,33 @@
 
     <app-section-heading
       eyebrow="02 — WHAT WE DO"
-      title="Digital capabilities.<br>Practical outcomes."
-      description="Focused technology services to help businesses build better digital experiences, streamline operations and reach more customers."
+      title="Capabilities built around<br>your next move."
+      description="From the first architecture conversation to continuous product evolution, our teams bring clarity to complex technology work."
     />
 
   </div>
 
   <div class="service-grid">
 
-    <!-- 01 WEBSITE DEVELOPMENT -->
-
-    <article class="service-card website-card">
-
-      <div class="card-top">
-        <i class="bi bi-code-slash service-icon"></i>
-        <i class="bi bi-arrow-up-right card-arrow"></i>
-      </div>
-
-      <h3>Website Development</h3>
-
-      <p>
-        Custom business websites and web applications built to work
-        smoothly across devices, load efficiently and support your
-        business goals.
-      </p>
-
-      <div class="service-meta">
-        <span>Business websites</span>
-        <strong>From ₹25,000</strong>
-      </div>
-
-      <div class="card-line"></div>
-
-    </article>
-
-
-    <!-- 02 E-COMMERCE DEVELOPMENT -->
-
-    <article class="service-card ecommerce-card">
+    <article
+      class="service-card"
+      *ngFor="let s of services"
+    >
 
       <div class="card-top">
-        <i class="bi bi-cart3 service-icon"></i>
-        <i class="bi bi-arrow-up-right card-arrow"></i>
+        <span>{{s[0]}}</span>
+        <span>↗</span>
       </div>
 
-      <h3>E-commerce Development</h3>
+      <h3>{{s[1]}}</h3>
 
-      <p>
-        Online stores with product management, secure payments,
-        order workflows, shipping integrations and a straightforward
-        customer journey.
-      </p>
-
-      <div class="service-meta">
-        <span>Online stores</span>
-        <strong>From ₹60,000</strong>
-      </div>
-
-      <div class="card-line"></div>
-
-    </article>
-
-
-    <!-- 03 DIGITAL MARKETING -->
-
-    <article class="service-card marketing-card">
-
-      <div class="card-top">
-        <i class="bi bi-megaphone service-icon"></i>
-        <i class="bi bi-arrow-up-right card-arrow"></i>
-      </div>
-
-      <h3>Digital Marketing</h3>
-
-      <p>
-        Coordinated search, social, content and campaign activity
-        designed to improve visibility and bring the right audience
-        to your business.
-      </p>
-
-      <div class="service-meta">
-        <span>Monthly retainer</span>
-        <strong>From ₹15,000 / month</strong>
-      </div>
-
-      <div class="card-line"></div>
-
-    </article>
-
-
-    <!-- 04 SEO & AI SEARCH -->
-
-    <article class="service-card seo-card">
-
-      <div class="card-top">
-        <i class="bi bi-search service-icon"></i>
-        <i class="bi bi-arrow-up-right card-arrow"></i>
-      </div>
-
-      <h3>SEO &amp; AI Search Optimisation</h3>
-
-      <p>
-        Technical, local and content optimisation to improve
-        discoverability across search engines and emerging
-        AI-powered search experiences.
-      </p>
-
-      <div class="service-meta">
-        <span>Local SEO</span>
-        <strong>From ₹12,000 / month</strong>
-      </div>
-
-      <div class="card-line"></div>
-
-    </article>
-
-
-    <!-- 05 GOOGLE & META ADS -->
-
-    <article class="service-card ads-card">
-
-      <div class="card-top">
-        <i class="bi bi-graph-up-arrow service-icon"></i>
-        <i class="bi bi-arrow-up-right card-arrow"></i>
-      </div>
-
-      <h3>Google &amp; Meta Ads</h3>
-
-      <p>
-        Campaign planning and management across Google Search,
-        Performance Max, YouTube, Facebook and Instagram,
-        with conversion tracking.
-      </p>
-
-      <div class="service-meta">
-        <span>Management fee</span>
-        <strong>From ₹10,000 / month*</strong>
-      </div>
-
-      <div class="card-line"></div>
-
-    </article>
-
-
-    <!-- 06 CRM & AUTOMATION -->
-
-    <article class="service-card crm-card">
-
-      <div class="card-top">
-        <i class="bi bi-diagram-3 service-icon"></i>
-        <i class="bi bi-arrow-up-right card-arrow"></i>
-      </div>
-
-      <h3>CRM &amp; Marketing Automation</h3>
-
-      <p>
-        Connected customer workflows for lead capture, follow-ups
-        and communication through CRM, WhatsApp and email automation.
-      </p>
-
-      <div class="service-meta">
-        <span>Scope-based solution</span>
-        <strong>Custom quote</strong>
-      </div>
-
-      <div class="card-line"></div>
-
-    </article>
-
-
-    <!-- 07 MOBILE APP DEVELOPMENT -->
-
-    <article class="service-card mobile-card">
-
-      <div class="card-top">
-        <i class="bi bi-phone service-icon"></i>
-        <i class="bi bi-arrow-up-right card-arrow"></i>
-      </div>
-
-      <h3>Mobile App Development</h3>
-
-      <p>
-        User-focused Android and iOS applications with intuitive
-        interfaces, reliable performance, API integration and
-        scalable architecture.
-      </p>
-
-      <div class="service-meta">
-        <span>Android &amp; iOS apps</span>
-        <strong>Custom quote</strong>
-      </div>
-
-      <div class="card-line"></div>
-
-    </article>
-
-
-    <!-- 08 ERP & ENTERPRISE SOLUTIONS -->
-
-    <article class="service-card erp-card">
-
-      <div class="card-top">
-        <i class="bi bi-buildings service-icon"></i>
-        <i class="bi bi-arrow-up-right card-arrow"></i>
-      </div>
-
-      <h3>ERP &amp; Enterprise Solutions</h3>
-
-      <p>
-        Integrated business systems for inventory, finance, HR,
-        sales and operations, helping teams manage workflows
-        through one connected platform.
-      </p>
-
-      <div class="service-meta">
-        <span>Enterprise software</span>
-        <strong>Custom quote</strong>
-      </div>
+      <p>{{s[2]}}</p>
 
       <div class="card-line"></div>
 
     </article>
 
   </div>
-
-  <p class="service-note">
-    *Advertising spend is separate. Prices shown are indicative
-    starting points; final pricing depends on scope and requirements.
-  </p>
 
 </section>
 

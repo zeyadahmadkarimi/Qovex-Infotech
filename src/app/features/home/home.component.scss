@@ -997,3 +997,172 @@
     display: block;
   }
 }
+
+
+/* =========================================
+   HERO LAYOUT REFINEMENT — DESKTOP & MOBILE
+   ========================================= */
+
+.hero {
+  min-height: clamp(560px, 43vw, 720px);
+  height: clamp(560px, 43vw, 720px);
+}
+
+.hero-video {
+  object-position: center center;
+}
+
+.hero-inner {
+  width: min(100% - 10%, 1440px);
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: clamp(64px, 7vw, 104px) 0;
+}
+
+.hero .eyebrow {
+  display: none;
+}
+
+.hero h1 {
+  width: min(100%, 760px);
+  max-width: 760px;
+  margin: 0 0 26px;
+  font-size: clamp(52px, 5.2vw, 78px);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.hero-copy {
+  width: min(100%, 590px);
+  max-width: 590px;
+  margin: 0;
+  font-size: clamp(15px, 1.15vw, 17px);
+  line-height: 1.75;
+  text-align: left;
+  text-wrap: pretty;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 34px;
+}
+
+.hero-actions .primary {
+  min-height: 56px;
+}
+
+.hero-actions .secondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+}
+
+@media (min-width: 1500px) {
+  .hero-inner {
+    width: min(100% - 12%, 1440px);
+  }
+}
+
+@media (max-width: 950px) {
+  .hero {
+    height: auto;
+    min-height: 600px;
+  }
+
+  .hero-inner {
+    width: 90%;
+    padding: 88px 0;
+  }
+
+  .hero h1 {
+    max-width: 680px;
+    font-size: clamp(48px, 7vw, 68px);
+  }
+
+  .hero-copy {
+    max-width: 560px;
+  }
+}
+
+@media (max-width: 650px) {
+  .hero {
+    min-height: 0;
+    height: auto;
+    align-items: center;
+  }
+
+  .hero-video {
+    object-position: 62% center;
+  }
+
+  .hero-overlay {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(5, 10, 20, .94) 0%,
+        rgba(5, 10, 20, .78) 58%,
+        rgba(5, 10, 20, .58) 100%
+      ),
+      linear-gradient(
+        0deg,
+        rgba(5, 10, 20, .55),
+        transparent 70%
+      );
+  }
+
+  .hero-inner {
+    width: auto;
+    margin: 0;
+    padding: 104px 22px 76px;
+  }
+
+  .hero h1 {
+    width: 100%;
+    max-width: 520px;
+    margin: 0 0 22px;
+    font-size: clamp(42px, 11vw, 58px);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+  }
+
+  .hero-copy {
+    width: 100%;
+    max-width: 520px;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .hero-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 28px;
+  }
+
+  .hero-actions .primary {
+    width: min(100%, 290px);
+    justify-content: space-between;
+  }
+
+  .hero-actions .secondary {
+    min-height: 36px;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-inner {
+    padding-inline: 18px;
+  }
+
+  .hero h1 {
+    font-size: 40px;
+  }
+
+  .hero-copy {
+    font-size: 14px;
+  }
+}
