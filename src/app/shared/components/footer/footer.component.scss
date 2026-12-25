@@ -1,0 +1,241 @@
+
+/* =========================================
+   QOVEX FOOTER — UPDATED DESIGN
+========================================= */
+
+.footer {
+  background: #102820;
+  color: #c0c8be;
+  border-top: 1px solid #ffffff18;
+}
+
+.footer-inner {
+  max-width: 1440px;
+  margin: auto;
+  padding: 76px 5.2% 25px;
+}
+
+/* Footer grid */
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: 48px;
+  padding-bottom: 54px;
+  border-bottom: 1px solid #ffffff25;
+}
+
+/* =========================================
+   QOVEX BRAND
+========================================= */
+
+.footer .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.footer .brand img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.footer .brand-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.footer .brand-name {
+  display: flex;
+  align-items: baseline;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 23px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.055em;
+}
+
+.footer .brand-name strong {
+  color: #f4f3ed;
+  font-weight: 800;
+}
+
+.footer .brand-name em {
+  color: #38c99a;
+  font-style: normal;
+  font-weight: 800;
+}
+
+.footer .brand-copy small {
+  font: 500 10px/1.4 'DM Sans', sans-serif;
+  letter-spacing: 0.015em;
+  color: #b9c8bf;
+}
+
+/* =========================================
+   FOOTER ABOUT
+========================================= */
+
+.footer-about p {
+  max-width: 310px;
+  line-height: 1.85;
+  font-size: 14px;
+  color: #b5c1b8;
+  margin: 22px 0;
+}
+
+.footer-about > small {
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  color: #8f9d8f;
+}
+
+/* =========================================
+   FOOTER HEADINGS
+========================================= */
+
+.footer h4 {
+  font: 600 10px 'DM Sans', sans-serif;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: #c7a98d;
+  margin: 0 0 22px;
+}
+
+/* Footer columns */
+
+.footer-grid > div:not(:first-child) {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+/* Footer links */
+
+.footer-grid a,
+.footer-grid span {
+  font: 400 13px/1.6 'DM Sans', sans-serif;
+  color: #c0c8be;
+  text-decoration: none;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.footer-grid a:hover {
+  color: #e4bd9d;
+  transform: translateX(3px);
+}
+
+/* Footer buttons */
+
+.footer button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+  color: #c0c8be;
+  font: 400 12px 'DM Sans', sans-serif;
+  transition: color 0.25s ease;
+}
+
+.footer button:hover {
+  color: #e4bd9d;
+}
+
+/* =========================================
+   BOTTOM COPYRIGHT BAR
+========================================= */
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 25px;
+  font: 400 11px 'DM Sans', sans-serif;
+  color: #8f9d8f;
+}
+
+.footer-bottom div {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  flex-wrap: wrap;
+}
+
+.footer-bottom button {
+  font-size: 11px;
+  color: #aebbb1;
+}
+
+.footer-bottom button:hover {
+  color: #e4bd9d;
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 1000px) {
+  .footer-grid {
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 38px;
+  }
+
+  .footer-about {
+    grid-column: 1 / -1;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 700px) {
+  .footer-inner {
+    padding: 55px 24px 22px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 38px 24px;
+  }
+
+  .footer-about {
+    grid-column: 1 / -1;
+  }
+
+  .footer-about p {
+    max-width: 100%;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .footer-about {
+    grid-column: auto;
+  }
+
+  .footer h4 {
+    margin-bottom: 15px;
+  }
+
+  .footer-bottom div {
+    gap: 18px;
+  }
+}

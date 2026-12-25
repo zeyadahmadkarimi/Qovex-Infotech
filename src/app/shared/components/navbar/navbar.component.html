@@ -1,0 +1,246 @@
+
+<header class="site-header">
+  <div class="nav-wrap">
+
+    <!-- QOVEX BRAND -->
+    <a class="brand" routerLink="/" aria-label="Qovex home">
+      <img src="/qovex-logo.svg" alt="Qovex symbol">
+
+      <span class="brand-copy">
+        <span class="brand-name">
+          <strong>QO</strong><em>VEX</em>
+        </span>
+        <small>Technology, Built with Purpose.</small>
+      </span>
+    </a>
+
+    <!-- DESKTOP NAVIGATION -->
+    <nav class="desktop-nav" aria-label="Main navigation">
+
+      <a routerLink="/" routerLinkActive="active"
+         [routerLinkActiveOptions]="{exact:true}">
+        Home
+      </a>
+
+      <a routerLink="/about" routerLinkActive="active">
+        About
+      </a>
+
+      <a routerLink="/why-us" routerLinkActive="active">
+        Why us
+      </a>
+
+      <!-- SERVICES MEGA MENU -->
+      <div class="nav-group"
+           (mouseenter)="openMenu('services')"
+           (mouseleave)="closeMenus()">
+
+        <button
+          type="button"
+          (click)="toggleMenu('services')"
+          [attr.aria-expanded]="activeMenu()==='services'">
+          Services <span>⌄</span>
+        </button>
+
+        <div class="mega"
+             [class.visible]="activeMenu()==='services'">
+
+          <!-- COLUMN 1 -->
+          <div>
+            <small>WEB & DIGITAL DEVELOPMENT</small>
+
+            <a routerLink="/services/website-development">
+              Website Development ↗
+            </a>
+
+            <a routerLink="/services/ecommerce-development">
+              E-commerce Development ↗
+            </a>
+          </div>
+
+          <!-- COLUMN 2 -->
+          <div>
+            <small>MARKETING & GROWTH</small>
+
+            <a routerLink="/services/digital-marketing">
+              Digital Marketing ↗
+            </a>
+
+            <a routerLink="/services/seo">
+              SEO & AI Search Optimisation ↗
+            </a>
+
+            <a routerLink="/services/google-meta-ads">
+              Google & Meta Ads ↗
+            </a>
+          </div>
+
+          <!-- COLUMN 3 -->
+          <div>
+            <small>BUSINESS AUTOMATION</small>
+
+            <a routerLink="/services/crm-automation">
+              CRM & Marketing Automation ↗
+            </a>
+
+            <a routerLink="/services/erp-enterprise">
+              ERP & Enterprise Solutions ↗
+            </a>
+          </div>
+
+          <!-- COLUMN 4 -->
+          <div>
+            <small>APPLICATION DEVELOPMENT</small>
+
+            <a routerLink="/services/mobile-app-development">
+              Mobile App Development ↗
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+      <a routerLink="/products" routerLinkActive="active">
+        Products
+      </a>
+
+      <a routerLink="/resources" routerLinkActive="active">
+        Resources
+      </a>
+
+      <a routerLink="/partners" routerLinkActive="active">
+        Partners
+      </a>
+
+      <a routerLink="/careers" routerLinkActive="active">
+        Careers
+      </a>
+
+    </nav>
+
+    <!-- CONTACT CTA -->
+    <button class="nav-cta" (click)="openContact()">
+      Contact Us <span>↗</span>
+    </button>
+
+    <!-- MOBILE TOGGLE -->
+    <button
+      class="mobile-toggle"
+      type="button"
+      (click)="menuOpen.set(!menuOpen())"
+      [attr.aria-expanded]="menuOpen()"
+      aria-label="Toggle navigation">
+
+      {{menuOpen() ? '✕' : '☰'}}
+
+    </button>
+
+  </div>
+
+
+  <!-- MOBILE NAVIGATION -->
+  <nav class="mobile-nav" [class.open]="menuOpen()">
+
+    <a routerLink="/"
+       routerLinkActive="active"
+       [routerLinkActiveOptions]="{exact:true}"
+       (click)="menuOpen.set(false)">
+      Home
+    </a>
+
+    <a routerLink="/about"
+       (click)="menuOpen.set(false)">
+      About
+    </a>
+
+    <a routerLink="/why-us"
+       (click)="menuOpen.set(false)">
+      Why us
+    </a>
+
+    <!-- MOBILE SERVICES -->
+    <div class="mobile-services">
+
+      <button
+        type="button"
+        (click)="mobileServicesOpen.set(!mobileServicesOpen())"
+        [attr.aria-expanded]="mobileServicesOpen()">
+
+        Services
+        <span>{{mobileServicesOpen() ? '−' : '+'}}</span>
+
+      </button>
+
+      <div class="mobile-service-links"
+           [class.open]="mobileServicesOpen()">
+
+        <a routerLink="/services/website-development"
+           (click)="menuOpen.set(false)">
+          Website Development
+        </a>
+
+        <a routerLink="/services/ecommerce-development"
+           (click)="menuOpen.set(false)">
+          E-commerce Development
+        </a>
+
+        <a routerLink="/services/digital-marketing"
+           (click)="menuOpen.set(false)">
+          Digital Marketing
+        </a>
+
+        <a routerLink="/services/seo"
+           (click)="menuOpen.set(false)">
+          SEO & AI Search Optimisation
+        </a>
+
+        <a routerLink="/services/google-meta-ads"
+           (click)="menuOpen.set(false)">
+          Google & Meta Ads
+        </a>
+
+        <a routerLink="/services/crm-automation"
+           (click)="menuOpen.set(false)">
+          CRM & Marketing Automation
+        </a>
+
+        <a routerLink="/services/mobile-app-development"
+           (click)="menuOpen.set(false)">
+          Mobile App Development
+        </a>
+
+        <a routerLink="/services/erp-enterprise"
+           (click)="menuOpen.set(false)">
+          ERP & Enterprise Solutions
+        </a>
+
+      </div>
+
+    </div>
+
+    <a routerLink="/products"
+       (click)="menuOpen.set(false)">
+      Products
+    </a>
+
+    <a routerLink="/resources"
+       (click)="menuOpen.set(false)">
+      Resources
+    </a>
+
+    <a routerLink="/partners"
+       (click)="menuOpen.set(false)">
+      Partners
+    </a>
+
+    <a routerLink="/careers"
+       (click)="menuOpen.set(false)">
+      Careers
+    </a>
+
+    <button class="mobile-contact" (click)="openContact()">
+      Contact Us ↗
+    </button>
+
+  </nav>
+</header>

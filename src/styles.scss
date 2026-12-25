@@ -1,0 +1,67 @@
+
+/* =========================================
+   QOVEX INFOTECH — GLOBAL STYLES
+   Typography: Manrope
+========================================= */
+
+/* GLOBAL RESET */
+@import "bootstrap-icons/font/bootstrap-icons.css";
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 78px;
+}
+
+body {
+  margin: 0;
+  font-family: 'Manrope', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: #000000;
+  background: #f4f1e8;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* FORM ELEMENTS */
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  font-family: inherit;
+}
+
+/* ACCESSIBILITY */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid #b18a6b;
+  outline-offset: 3px;
+}
+
+/* IMAGES */
+
+img,
+svg {
+  max-width: 100%;
+}
+
+/* LINKS */
+
+a {
+  color: inherit;
+}
