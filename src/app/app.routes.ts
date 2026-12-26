@@ -11,18 +11,15 @@ import { PartnersComponent } from './features/company/partners/partners.componen
 import { CareersComponent } from './features/company/careers/careers.component';
 import { ProductsComponent } from './features/company/products/products.component';
 
-// Services
-import { AppliedGenerativeAiComponent } from './features/services/applied-generative-ai/applied-generative-ai.component';
-import { AutonomousAiAgentsComponent } from './features/services/autonomous-ai-agents/autonomous-ai-agents.component';
-import { WorkflowHyperautomationComponent } from './features/services/workflow-hyperautomation/workflow-hyperautomation.component';
-import { CustomSoftwareEngineeringComponent } from './features/services/custom-software-engineering/custom-software-engineering.component';
-import { EnterpriseDxpSitecoreComponent } from './features/services/enterprise-dxp-sitecore/enterprise-dxp-sitecore.component';
-import { ProcessOptimizationBpmComponent } from './features/services/process-optimization-bpm/process-optimization-bpm.component';
-import { CloudInfrastructureModernizationComponent } from './features/services/cloud-infrastructure-modernization/cloud-infrastructure-modernization.component';
-import { ManagedOperationsComponent } from './features/services/managed-operations/managed-operations.component';
-import { DigitalWorkplaceEngineeringComponent } from './features/services/digital-workplace-engineering/digital-workplace-engineering.component';
-import { CybersecurityZeroTrustComponent } from './features/services/cybersecurity-zero-trust/cybersecurity-zero-trust.component';
-import { DedicatedEngineeringTalentComponent } from './features/services/dedicated-engineering-talent/dedicated-engineering-talent.component';
+// Services — New Components
+import { WebsiteDevelopment as WebsiteDevelopmentComponent } from './features/services/websiteDevelopment/websiteDevelopment.component';
+import { DigitalMarketing as DigitalMarketingComponent } from './features/services/digitalMarketing/digitalMarketing.component';
+import { EcommerceDevelopment as EcommerceDevelopmentComponent } from './features/services/ecommerceDevelopment/ecommerceDevelopment.component';
+import { SeoAiOptimisation as SeoAiOptimisationComponent } from './features/services/seoAiOptimisation/seoAiOptimisation.component';
+import { GoogleMetaAds as GoogleMetaAdsComponent } from './features/services/googleMetaAds/googleMetaAds.component';
+import { CrmMarketingAutomation as CrmMarketingAutomationComponent } from './features/services/crmMarketingAutomation/crmMarketingAutomation.component';
+import { ErpEnterpriseSolutions as ErpEnterpriseSolutionsComponent } from './features/services/erpEnterpriseSolutions/erpEnterpriseSolutions.component';
+import { MobileAppDevelopment as MobileAppDevelopmentComponent } from './features/services/mobileAppDevelopment/mobileAppDevelopment.component';
 
 export const routes: Routes = [
 
@@ -67,59 +64,44 @@ export const routes: Routes = [
 
   // Services
   {
-    path: 'services/applied-generative-ai',
-    component: AppliedGenerativeAiComponent,
-    title: 'Applied Generative AI | QOVEX INFOTECH'
+    path: 'services/website-development',
+    component: WebsiteDevelopmentComponent,
+    title: 'Website Development | QOVEX INFOTECH'
   },
   {
-    path: 'services/autonomous-ai-agents',
-    component: AutonomousAiAgentsComponent,
-    title: 'Autonomous AI Agents | QOVEX INFOTECH'
+    path: 'services/digital-marketing',
+    component: DigitalMarketingComponent,
+    title: 'Digital Marketing | QOVEX INFOTECH'
   },
   {
-    path: 'services/workflow-hyperautomation',
-    component: WorkflowHyperautomationComponent,
-    title: 'Workflow & Hyperautomation | QOVEX INFOTECH'
+    path: 'services/ecommerce-development',
+    component: EcommerceDevelopmentComponent,
+    title: 'E-commerce Development | QOVEX INFOTECH'
   },
   {
-    path: 'services/custom-software-engineering',
-    component: CustomSoftwareEngineeringComponent,
-    title: 'Custom Software Engineering | QOVEX INFOTECH'
+    path: 'services/seo-ai-optimisation',
+    component: SeoAiOptimisationComponent,
+    title: 'SEO & AI Search Optimisation | QOVEX INFOTECH'
   },
   {
-    path: 'services/enterprise-dxp-sitecore',
-    component: EnterpriseDxpSitecoreComponent,
-    title: 'Enterprise DXP & Sitecore | QOVEX INFOTECH'
+    path: 'services/google-meta-ads',
+    component: GoogleMetaAdsComponent,
+    title: 'Google & Meta Ads | QOVEX INFOTECH'
   },
   {
-    path: 'services/process-optimization-bpm',
-    component: ProcessOptimizationBpmComponent,
-    title: 'Process Optimization & BPM | QOVEX INFOTECH'
+    path: 'services/crm-marketing-automation',
+    component: CrmMarketingAutomationComponent,
+    title: 'CRM & Marketing Automation | QOVEX INFOTECH'
   },
   {
-    path: 'services/cloud-infrastructure-modernization',
-    component: CloudInfrastructureModernizationComponent,
-    title: 'Cloud & Infrastructure Modernization | QOVEX INFOTECH'
+    path: 'services/erp-enterprise-solutions',
+    component: ErpEnterpriseSolutionsComponent,
+    title: 'ERP & Enterprise Solutions | QOVEX INFOTECH'
   },
   {
-    path: 'services/managed-operations',
-    component: ManagedOperationsComponent,
-    title: '24/7 Managed Operations | QOVEX INFOTECH'
-  },
-  {
-    path: 'services/digital-workplace-engineering',
-    component: DigitalWorkplaceEngineeringComponent,
-    title: 'Digital Workplace Engineering | QOVEX INFOTECH'
-  },
-  {
-    path: 'services/cybersecurity-zero-trust',
-    component: CybersecurityZeroTrustComponent,
-    title: 'Cybersecurity & Zero-Trust | QOVEX INFOTECH'
-  },
-  {
-    path: 'services/dedicated-engineering-talent',
-    component: DedicatedEngineeringTalentComponent,
-    title: 'Dedicated Engineering Talent | QOVEX INFOTECH'
+    path: 'services/mobile-app-development',
+    component: MobileAppDevelopmentComponent,
+    title: 'Mobile App Development | QOVEX INFOTECH'
   },
 
   // Wildcard

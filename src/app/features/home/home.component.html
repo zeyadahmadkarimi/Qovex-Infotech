@@ -1,10 +1,10 @@
 <!-- =========================================
      HERO SECTION — QOVEX DIGITAL GLOBE
 ========================================= -->
-
 <section class="hero">
 
   <video
+    #heroVideo
     class="hero-video"
     autoplay
     muted
@@ -17,21 +17,23 @@
   </video>
 
   <div class="hero-overlay"></div>
-  <div class="hero-grid"></div>
 
   <div class="hero-inner">
-
     <h1>
       IT Consulting &amp; Software Development Company in India for Digital Transformation
     </h1>
 
     <p class="hero-copy">
-      QOVEX INFOTECH helps businesses modernize their operations through custom software development, enterprise technology, intelligent automation and scalable digital solutions. We combine strategic thinking with reliable engineering to simplify complex challenges, improve business efficiency and support long-term growth.
+      QOVEX INFOTECH helps businesses modernize their operations through
+      custom software development, enterprise technology, intelligent
+      automation and scalable digital solutions. We combine strategic
+      thinking with reliable engineering to simplify complex challenges,
+      improve business efficiency and support long-term growth.
     </p>
 
     <div class="hero-actions">
-
       <button
+        type="button"
         class="primary"
         (click)="contact('Schedule Consultation')"
       >
@@ -41,9 +43,7 @@
       <a href="#services" class="secondary">
         Explore our services <span>↓</span>
       </a>
-
     </div>
-
   </div>
 
 </section>
@@ -52,77 +52,82 @@
 <!-- =========================================
      INTRO SECTION
 ========================================= -->
-
 <section class="intro">
 
-  <div class="intro-kicker">01 — WHO WE ARE</div>
+  <div class="intro-kicker">
+    <span>01</span>
+    <span class="intro-rule" aria-hidden="true"></span>
+    <span>WHO WE ARE</span>
+  </div>
 
-  <div>
-
+  <div class="intro-body">
     <h2>
       Technology should create<br>
       <em>measurable progress.</em>
     </h2>
 
     <p>
-      QOVEX INFOTECH partners with ambitious teams to turn complex
-      challenges into dependable digital products. We combine
-      thoughtful strategy, disciplined engineering and long-term
-      technical partnership.
+      Qovex Infotech partners with ambitious teams to turn complex
+      operational challenges into dependable software. We focus on
+      clear architecture, disciplined delivery, and long-term
+      accountability.
     </p>
-
   </div>
 
-  <div class="intro-stat">
-
-    <strong>01<span>—</span></strong>
-
+  <aside class="intro-stat" aria-label="Operating model">
+    <strong>01</strong>
     <small>
-      ONE ACCOUNTABLE<br>
-      ENGINEERING PARTNER
+      Accountable<br>
+      engineering partner
     </small>
-
-  </div>
+  </aside>
 
 </section>
 
 
-<!-- =========================================
-     SERVICES SECTION
-========================================= -->
 
+<!-- =========================================
+     SERVICES SECTION — QOVEX CAPABILITIES
+========================================= -->
 <section id="services" class="services section-pad">
 
-  <div class="section-top">
+  <div class="services-heading">
+    <div class="services-heading-top">
+      <span>WHAT WE DO</span>
+      <span class="heading-rule"></span>
+      <span>QOVEX INFOTECH</span>
+    </div>
 
-    <app-section-heading
-      eyebrow="02 — WHAT WE DO"
-      title="Capabilities built around<br>your next move."
-      description="From the first architecture conversation to continuous product evolution, our teams bring clarity to complex technology work."
-    />
+    <div class="services-heading-main">
+      <h2>
+        Technology, built around
+        <em>the way business works.</em>
+      </h2>
 
+      <p>
+        From custom software to connected business systems, we create
+        practical technology that solves real operational challenges
+        and grows with your business.
+      </p>
+    </div>
   </div>
 
   <div class="service-grid">
-
     <article
+      *ngFor="let service of services"
       class="service-card"
-      *ngFor="let s of services"
+      [ngClass]="service.cardClass"
     >
-
-      <div class="card-top">
-        <span>{{s[0]}}</span>
-        <span>↗</span>
+      <div class="service-card-top">
+        <i class="bi service-icon" [ngClass]="service.icon" aria-hidden="true"></i>
+        <span class="service-arrow" aria-hidden="true">↗</span>
       </div>
 
-      <h3>{{s[1]}}</h3>
-
-      <p>{{s[2]}}</p>
-
-      <div class="card-line"></div>
-
+      <div class="service-card-content">
+        <h3>{{ service.title }}</h3>
+        <p>{{ service.description }}</p>
+      </div>
     </article>
-
   </div>
 
 </section>
@@ -131,34 +136,27 @@
 <!-- =========================================
      DELIVERY SECTION
 ========================================= -->
-
 <section id="delivery" class="delivery section-pad">
 
   <div class="delivery-heading">
-
     <app-section-heading
       eyebrow="03 — DELIVERY MODEL"
       title="A clear path from<br>ambition to impact."
       description="A transparent delivery process keeps decisions clear, work accountable and outcomes measurable."
     />
-
   </div>
 
   <div class="phase-list">
-
     <article *ngFor="let p of phases">
-
-      <span>{{p[0]}}</span>
+      <span>{{ p.step }}</span>
 
       <div>
-        <h3>{{p[1]}}</h3>
-        <p>{{p[2]}}</p>
+        <h3>{{ p.title }}</h3>
+        <p>{{ p.description }}</p>
       </div>
 
-      <b>↗</b>
-
+      <b aria-hidden="true">↗</b>
     </article>
-
   </div>
 
 </section>
@@ -167,29 +165,21 @@
 <!-- =========================================
      INDUSTRIES SECTION
 ========================================= -->
-
 <section id="industries" class="industries section-pad">
 
   <div class="industry-head">
-
     <app-section-heading
       eyebrow="04 — INDUSTRIES"
       title="Context matters.<br>So does experience."
       description="We adapt the technology, workflows and delivery model to the realities of your industry."
     />
-
   </div>
 
   <div class="industry-list">
-
     <div *ngFor="let item of industries">
-
-      <span>{{item}}</span>
-
-      <b>↗</b>
-
+      <span>{{ item }}</span>
+      <b aria-hidden="true">↗</b>
     </div>
-
   </div>
 
 </section>
@@ -198,11 +188,9 @@
 <!-- =========================================
      PRODUCT BAND — INTEGRO
 ========================================= -->
-
 <section class="product-band">
 
   <div>
-
     <small>QOVEX PRODUCT ECOSYSTEM / 001</small>
 
     <h2>Meet <em>Integro.</em></h2>
@@ -215,13 +203,10 @@
     <a routerLink="/products">
       Explore Integro <span>↗</span>
     </a>
-
   </div>
 
   <div class="product-visual">
-
     <div class="dash-window">
-
       <div class="dash-top">
         <i></i>
         <i></i>
@@ -230,11 +215,9 @@
       </div>
 
       <div class="dash-body">
-
         <div class="dash-side"></div>
 
         <div class="dash-content">
-
           <div class="dash-title"></div>
 
           <div class="dash-stats">
@@ -246,17 +229,13 @@
           <div class="dash-row"></div>
           <div class="dash-row short"></div>
           <div class="dash-row"></div>
-
         </div>
-
       </div>
-
     </div>
 
     <span class="visual-tag">
       PRODUCTIVITY / REDEFINED
     </span>
-
   </div>
 
 </section>
@@ -265,28 +244,24 @@
 <!-- =========================================
      PRICING SECTION
 ========================================= -->
-
 <app-pricing />
 
 
 <!-- =========================================
      CONTACT STRIP
 ========================================= -->
-
 <section class="contact-strip">
 
   <div>
-
     <small>HAVE A PROJECT IN MIND?</small>
 
     <h2>
       Let's build something<br>
       <em>that moves you forward.</em>
     </h2>
-
   </div>
 
-  <button (click)="contact('Start a Project')">
+  <button type="button" (click)="contact('Start a Project')">
     Start a conversation ↗
   </button>
 
