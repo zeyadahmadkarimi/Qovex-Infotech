@@ -1,191 +1,252 @@
-
 <main class="about-page">
 
-  <!-- INTRO SECTION -->
-  <section class="intro-section">
-    <div class="page-container intro-grid">
+  <!-- 1. HERO SPLIT -->
+  <section class="about-hero">
+    <div class="hero-copy">
+      <span class="kicker">About Us</span>
 
-      <div class="intro-copy">
-        <span class="section-label">ABOUT QOVEX</span>
+      <h1>
+        Building Digital Solutions for
+        <em>Real-World Impact</em>
+      </h1>
 
-        <h1>
-          We are building
-          <em>something meaningful.</em>
-        </h1>
-
-        <p>
-          At QOVEX INFOTECH, we believe technology should solve real
-          problems. We bring ideas to life through thoughtful design,
-          practical software and purposeful digital solutions.
-        </p>
-
-        <p>
-          Our focus is simple — understand the challenge, build the
-          right solution and create technology that makes a difference.
-        </p>
-      </div>
-
-      <div class="intro-image">
-        <img
-          src="assets/images/team/about/team-workspace.jpg"
-          alt="QOVEX INFOTECH workspace"
-        >
-      </div>
-
-    </div>
-  </section>
-
-
-  <!-- COMPANY JOURNEY -->
-  <section class="journey-section">
-    <div class="page-container">
-
-      <div class="section-heading">
-        <span class="section-label">OUR JOURNEY</span>
-        <h2>Every idea has a beginning.</h2>
-      </div>
-
-      <div class="timeline">
-
-        <div class="timeline-item">
-          <span class="timeline-number">01</span>
-          <h3>The Idea</h3>
-          <p>A vision to create useful digital experiences.</p>
-        </div>
-
-        <div class="timeline-item">
-          <span class="timeline-number">02</span>
-          <h3>The Foundation</h3>
-          <p>Building the skills and structure to bring ideas forward.</p>
-        </div>
-
-        <div class="timeline-item">
-          <span class="timeline-number">03</span>
-          <h3>The Build</h3>
-          <p>Turning concepts into practical technology solutions.</p>
-        </div>
-
-        <div class="timeline-item">
-          <span class="timeline-number">04</span>
-          <h3>What's Next</h3>
-          <p>Learning, improving and building with purpose.</p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- OUR BELIEFS -->
-  <section class="beliefs-section">
-    <div class="page-container">
-
-      <div class="section-heading">
-        <span class="section-label">WHAT WE BELIEVE</span>
-        <h2>Principles behind our work.</h2>
-      </div>
-
-      <div class="belief-grid">
-
-        <article class="belief-card">
-          <span class="belief-number">01</span>
-          <h3>People before pixels</h3>
-          <p>
-            Technology should make people's work simpler,
-            smoother and more meaningful.
-          </p>
-        </article>
-
-        <article class="belief-card">
-          <span class="belief-number">02</span>
-          <h3>Curiosity keeps us moving</h3>
-          <p>
-            We keep exploring, learning and finding better
-            ways to solve problems.
-          </p>
-        </article>
-
-        <article class="belief-card">
-          <span class="belief-number">03</span>
-          <h3>Details make the difference</h3>
-          <p>
-            Thoughtful decisions and careful execution
-            shape better digital experiences.
-          </p>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- LEADERSHIP TEAM -->
-  <section class="team-section">
-    <div class="page-container">
-
-      <div class="section-heading">
-        <span class="section-label">THE PEOPLE BEHIND QOVEX</span>
-        <h2>Meet the team.</h2>
-        <p>
-          A small team, driven by ideas, technology and the
-          willingness to build something better.
-        </p>
-      </div>
-
-      <div class="team-grid">
-
-        <!-- CEO -->
-        <article class="team-card">
-          <div class="team-image">
-            <img
-              src="assets/images/team/ceo.png"
-              alt="Zeyad Ahmad Karimi - Founder and CEO"
-            >
-          </div>
-
-          <div class="team-info">
-            <h3>Zeyad Ahmad Karimi</h3>
-            <p>Founder &amp; CEO</p>
-          </div>
-        </article>
-
-       <!-- CTO -->
-<article class="team-card">
-  <div class="team-image">
-    <img
-      src="assets/images/team/cto.png"
-      alt="Eabad Ahmad Karimi - CTO"
-    >
-  </div>
-
-  <div class="team-info">
-    <h3>Eabad Ahmad Karimi</h3>
-    <p>Chief Technology Officer</p>
-  </div>
-</article>
-
-      </div>
-
-    </div>
-  </section>
-
-
-  <!-- CLOSING SECTION -->
-  <section class="closing-section">
-    <div class="page-container">
-
-      <span class="section-label">THE ROAD AHEAD</span>
-
-      <h2>
-        Good things happen when
-        <em>people build together.</em>
-      </h2>
-
-      <p>
-        We are just getting started. And we are excited about
-        what comes next.
+      <p class="hero-description">
+        Qovex Infotech is a software and digital engineering firm helping businesses
+        design, build, and scale dependable web applications, mobile experiences,
+        custom CRM/ERP platforms, and operational tools. We work closely with
+        founders, retail operators, and growing enterprises to turn complex
+        day-to-day workflows—from storefront operations and inventory tracking to
+        billing, reporting, and customer management—into cohesive digital systems.
+        Rather than relying on short-lived templates or fragmented plugins, we
+        prioritize clean architecture, thoughtful UI/UX, clear communication,
+        practical licensing and deployment workflows, and long-term maintainability
+        so every release remains easy to extend and support.
       </p>
 
+      <hr #heroRule class="hero-hr" aria-hidden="true" />
+
+      <div class="hero-actions">
+        <a routerLink="/services" class="btn-primary">
+          Our Services <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </a>
+        <button type="button" class="btn-outline" (click)="contact('Contact Us')">
+          Contact Us
+        </button>
+      </div>
+    </div>
+
+    <div class="hero-media">
+      <svg class="hero-accent-svg" viewBox="0 0 120 400" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M120,0 C40,95 20,220 120,400" fill="none" stroke="#0f766e" stroke-width="2" stroke-opacity="0.35" />
+        <path d="M104,0 C22,110 8,240 104,400" fill="none" stroke="#0f766e" stroke-width="1" stroke-opacity="0.18" />
+      </svg>
+      <div class="hero-image-frame">
+        <img
+          src="assets/images/team/about/team-workspace.jpg"
+          alt="Qovex Infotech workspace"
+          loading="eager"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. STATS STRIP -->
+  <section class="stats-section" aria-label="Company highlights">
+    <div class="stats-strip">
+      <div class="stat-item" *ngFor="let stat of stats">
+        <i class="bi stat-icon" [ngClass]="stat.icon" aria-hidden="true"></i>
+        <div class="stat-text">
+          <strong>{{ stat.value }}</strong>
+          <span>{{ stat.label }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. WHY CHOOSE QOVEX + MISSION / VISION -->
+  <section class="why-section">
+    <div class="why-left">
+      <div class="why-image-wrap">
+        <span class="corner-accent" aria-hidden="true"></span>
+        <img
+          src="assets/images/team/about/team-workspace.jpg"
+          alt="Qovex Infotech team collaborating"
+          loading="lazy"
+        />
+      </div>
+
+      <div class="mv-stack">
+        <div class="mv-row mv-mission">
+          <div class="mv-label">
+            <span class="mv-icon"><i class="bi bi-bullseye" aria-hidden="true"></i></span>
+            <strong>Our Mission</strong>
+          </div>
+          <p>
+            To deliver high-quality digital solutions that solve real business
+            challenges and create long-term value.
+          </p>
+        </div>
+
+        <div class="mv-row mv-vision">
+          <div class="mv-label">
+            <span class="mv-icon"><i class="bi bi-eye" aria-hidden="true"></i></span>
+            <strong>Our Vision</strong>
+          </div>
+          <p>
+            To be a trusted technology partner for businesses that aim to grow
+            and innovate in the digital world.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="why-right">
+      <span class="kicker">Why Choose Qovex</span>
+
+      <h2>More Than a Service Provider</h2>
+      <p class="why-lead">
+        We focus on delivering quality, transparency, and long-term value in
+        every project.
+      </p>
+
+      <div class="pillars-grid">
+        <article class="pillar-card" *ngFor="let pillar of pillars">
+          <div class="pillar-icon-wrap">
+            <i class="bi" [ngClass]="pillar.icon" aria-hidden="true"></i>
+          </div>
+          <h3>{{ pillar.title }}</h3>
+          <p>{{ pillar.description }}</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. OUR JOURNEY -->
+  <section class="journey-section">
+    <div class="journey-grid">
+      <div class="journey-copy">
+        <span class="kicker">Our Journey</span>
+
+        <h2>
+          A Journey of<br>
+          Growth &amp; Trust
+        </h2>
+
+        <p>
+          From a small team to a trusted technology partner, our journey
+          reflects our commitment to quality, innovation, and client success.
+        </p>
+      </div>
+
+      <div class="journey-visual">
+        <svg class="growth-line" viewBox="0 0 680 120" preserveAspectRatio="none" aria-hidden="true">
+          <path
+            d="M36,96 L156,82 L276,66 L396,48 L516,32 L630,14"
+            fill="none"
+            stroke="#0f766e"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+          <circle cx="36" cy="96" r="5" fill="#0f766e" />
+          <circle cx="156" cy="82" r="5" fill="#0f766e" />
+          <circle cx="276" cy="66" r="5" fill="#0f766e" />
+          <circle cx="396" cy="48" r="5" fill="#0f766e" />
+          <circle cx="516" cy="32" r="5" fill="#0f766e" />
+          <circle cx="630" cy="14" r="6" fill="#0f766e" />
+        </svg>
+
+        <div class="journey-steps">
+          <div
+            class="journey-step"
+            *ngFor="let item of journey"
+            [class.is-active]="item.active"
+          >
+            <i class="bi step-icon" [ngClass]="item.icon" aria-hidden="true"></i>
+            <strong>{{ item.year }}</strong>
+            <span>{{ item.text }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <svg class="journey-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,42 C240,8 480,72 720,40 C960,10 1200,68 1440,28 L1440,80 L0,80 Z" fill="#eaf4f1" />
+    </svg>
+  </section>
+
+  <!-- 5. OUR CORE VALUES -->
+  <section class="values-section">
+    <div class="values-header">
+      <span class="header-rule" aria-hidden="true"></span>
+      <h2>Our Core Values</h2>
+      <span class="header-rule" aria-hidden="true"></span>
+    </div>
+
+    <div class="values-grid">
+      <article class="value-card" *ngFor="let value of values">
+        <div class="value-icon">
+          <i class="bi" [ngClass]="value.icon" aria-hidden="true"></i>
+        </div>
+        <h3>{{ value.title }}</h3>
+        <p>{{ value.description }}</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 6. LEADERSHIP -->
+  <section class="leadership-section">
+    <div class="leadership-head">
+      <span class="kicker">Leadership</span>
+      <h2>The people behind Qovex</h2>
+    </div>
+
+    <div class="leadership-grid">
+      <article class="leader-card" *ngFor="let leader of leaders">
+        <div class="leader-photo">
+          <img [src]="leader.image" [alt]="leader.alt" loading="lazy" />
+        </div>
+
+        <div class="leader-copy">
+          <h3>{{ leader.name }}</h3>
+          <span class="leader-role">{{ leader.role }}</span>
+          <p class="leader-bio" [class.is-open]="leader.expanded">
+            {{ leader.bio }}
+          </p>
+
+          <div class="leader-socials" aria-label="Profile links">
+            <a
+              *ngIf="leader.socials.linkedin"
+              [href]="leader.socials.linkedin"
+              target="_blank"
+              rel="noopener noreferrer"
+              [attr.aria-label]="leader.name + ' LinkedIn profile'"
+            >
+              <i class="bi bi-linkedin" aria-hidden="true"></i>
+            </a>
+            <a
+              *ngIf="leader.socials.github"
+              [href]="leader.socials.github"
+              target="_blank"
+              rel="noopener noreferrer"
+              [attr.aria-label]="leader.name + ' GitHub profile'"
+            >
+              <i class="bi bi-github" aria-hidden="true"></i>
+            </a>
+            <a
+              *ngIf="leader.socials.email"
+              [href]="leader.socials.email"
+              [attr.aria-label]="'Email ' + leader.name"
+            >
+              <i class="bi bi-envelope" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <button type="button" class="leader-link" (click)="toggleBio(leader)">
+            {{ leader.expanded ? 'Hide bio' : leader.linkLabel }}
+            <i class="bi" [ngClass]="leader.expanded ? 'bi-dash' : 'bi-arrow-right'" aria-hidden="true"></i>
+          </button>
+        </div>
+      </article>
     </div>
   </section>
 
