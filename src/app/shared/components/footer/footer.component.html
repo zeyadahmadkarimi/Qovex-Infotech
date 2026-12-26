@@ -1,6 +1,139 @@
-<footer id="contact" class="footer"><div class="footer-inner"><div class="footer-grid">
-<div class="footer-about"><a class="brand" routerLink="/"><img src="/qovex-logo.svg" alt=""><span>QOVEX <em>INFOTECH</em></span></a><p>Thoughtful technology. Reliable engineering. Digital products built around real-world needs.</p><small>INDIA · WORKING GLOBALLY</small></div>
-<div><h4>Company</h4><a routerLink="/about">About Qovex</a><a routerLink="/why-us">Why us</a><a routerLink="/partners">Partners</a><a routerLink="/careers">Careers</a></div>
-<div><h4>Explore</h4><a routerLink="/products">Products · Integro</a><a routerLink="/resources">Resources</a><a routerLink="/">Industries & capabilities</a><a routerLink="/">Our approach</a></div>
-<div><h4>Get in touch</h4><a href="tel:+919112796720">+91 9112796720</a><a href="mailto:advisory@qovexinfotech.com">advisory@qovexinfotech.com</a><span>Discuss a project ↗</span></div>
-</div><div class="footer-bottom"><span>© {{year}} QOVEX INFOTECH. All rights reserved.</span><div><button (click)="openPolicy()">Privacy</button><button (click)="openPolicy()">Terms</button><button (click)="openPolicy()">Security</button></div></div></div></footer>
+<footer class="site-footer">
+  <div class="footer-wrap">
+
+    <div class="footer-grid">
+
+      <!-- BRAND COLUMN -->
+      <div class="footer-brand">
+        <a routerLink="/" class="brand">
+          <svg class="brand-mark" viewBox="0 0 48 48" width="44" height="44" aria-hidden="true">
+            <path
+              d="M24 5C13.5 5 5 13.5 5 24s8.5 19 19 19c3.8 0 7.3-1.1 10.3-3l5.2 4.6 4.5-5-5-4.4C41.8 33.1 43 28.7 43 24 43 13.5 34.5 5 24 5zm0 31.2c-6.7 0-12.2-5.5-12.2-12.2S17.3 11.8 24 11.8 36.2 17.3 36.2 24c0 2.6-.8 5-2.2 7l-4.5-4-4.5 5 4.3 3.8c-1.6.9-3.4 1.4-5.3 1.4z"
+              fill="#0b4f2b"
+            />
+          </svg>
+          <span class="brand-title">
+            Qovex Infotech<sup class="reg">&reg;</sup>
+          </span>
+        </a>
+
+        <p class="brand-desc">
+          Software development and digital solutions partner for businesses,
+          startups and enterprises.
+        </p>
+
+        <div class="social-row" aria-label="Social media links">
+          <a
+            href="https://www.linkedin.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+          >
+            <i class="bi bi-linkedin" aria-hidden="true"></i>
+          </a>
+          <a
+            href="https://github.com/zeyadahmadkarimi"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+          >
+            <i class="bi bi-github" aria-hidden="true"></i>
+          </a>
+          <a
+            href="https://www.youtube.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="YouTube"
+          >
+            <i class="bi bi-youtube" aria-hidden="true"></i>
+          </a>
+          <a
+            href="https://www.instagram.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+          >
+            <i class="bi bi-instagram" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- COMPANY -->
+      <div class="footer-col">
+        <h3>Company</h3>
+        <ul>
+          <li *ngFor="let item of companyLinks">
+            <a [routerLink]="item.path" [fragment]="item.fragment">{{ item.label }}</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- SERVICES -->
+      <div class="footer-col">
+        <h3>Services</h3>
+        <ul>
+          <li *ngFor="let item of serviceLinks">
+            <a [routerLink]="item.path" [fragment]="item.fragment">{{ item.label }}</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- RESOURCES -->
+      <div class="footer-col">
+        <h3>Resources</h3>
+        <ul>
+          <li *ngFor="let item of resourceLinks">
+            <a [routerLink]="item.path" [fragment]="item.fragment">{{ item.label }}</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- ADDRESS & CONTACT (TEXT-ONLY STACK) -->
+      <div class="footer-col footer-contact">
+        <div class="contact-block">
+          <h3>Address</h3>
+          <p class="contact-address">
+            Karimi Manzil, Ward 03, Khetalpur, Shahi Minapur,<br>
+            Aurai, Muzaffarpur, Bihar – 843312, India
+          </p>
+        </div>
+
+        <hr class="contact-rule" aria-hidden="true" />
+
+        <div class="contact-block">
+          <h3>Contact</h3>
+          <div class="contact-details">
+            <a class="contact-phone" href="tel:+919112796720">+91 9112796720</a>
+            <span class="contact-hours">(9AM - 6PM, Mon - Sat)</span>
+            <button type="button" class="mail-btn" (click)="openInquiry('Advisory Inquiry')">
+              advisory&#64;qovexinfotech.com
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- BOTTOM LEGAL BAR -->
+    <div class="footer-bottom">
+      <div class="legal-meta">
+        <span>Copyright &copy; {{ currentYear }} <strong>Qovex Infotech</strong>. All Rights Reserved.</span>
+        <span class="sep" aria-hidden="true">|</span>
+        <strong>Qovex Infotech Private Limited</strong>
+        <span class="sep" aria-hidden="true">|</span>
+        <span>CIN: U72900PB2024PTC120487</span>
+        <span class="sep" aria-hidden="true">|</span>
+        <span>GSTIN: 03AABCQ7824M1Z7</span>
+      </div>
+
+      <nav class="legal-links" aria-label="Legal">
+        <a routerLink="/privacy-policy">Privacy Policy</a>
+        <span class="sep" aria-hidden="true">|</span>
+        <a routerLink="/terms">Terms of Use</a>
+        <span class="sep" aria-hidden="true">|</span>
+        <a routerLink="/security">Security</a>
+      </nav>
+    </div>
+
+  </div>
+</footer>
