@@ -435,7 +435,15 @@
 
   .brand-desc {
     max-width: 100%;
+    font-size: 13.5px;
+    line-height: 1.5;
     text-align: left;
+  }
+
+  .brand-reg-meta {
+    font-size: 12.5px;
+    line-height: 1.48;
+    letter-spacing: 0;
   }
 
   .social-row {
@@ -460,7 +468,7 @@
   }
 
   .social-row a span {
-    font-size: 11.5px;
+    font-size: 12px;
   }
 
   .footer-col {
@@ -486,6 +494,11 @@
   .contact-rule {
     margin: 12px 0;
   }
+
+  .footer-bottom {
+    font-size: 12.5px;
+    line-height: 1.48;
+  }
 }
 
 @media (max-width: 480px) {
@@ -502,7 +515,7 @@
   }
 
   .footer-col h3 {
-    font-size: 15px;
+    font-size: 15.5px;
     margin-bottom: 10px;
   }
 
@@ -512,7 +525,7 @@
   }
 
   .footer-col ul {
-    gap: 6px;
+    gap: 7px;
   }
 
   .footer-col a,
@@ -520,11 +533,22 @@
   .contact-address,
   .contact-phone,
   .mail-btn {
-    font-size: 12.5px;
-    line-height: 1.42;
+    font-size: 13px;
+    line-height: 1.45;
   }
 
   .contact-hours {
-    font-size: 11px;
+    font-size: 11.5px;
+    line-height: 1.4;
+  }
+
+  .brand-reg-meta {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .footer-bottom {
+    font-size: 12px;
+    line-height: 1.5;
   }
 }
