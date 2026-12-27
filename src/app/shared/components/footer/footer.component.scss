@@ -410,59 +410,81 @@
   }
 }
 
-/* MOBILE: 2-COLUMN FOOTER HEADINGS GRID */
+/* MOBILE: CLEAN 2-COLUMN FOOTER HEADINGS GRID (NO EXTRA BORDERS) */
 @media (max-width: 850px) {
   :host {
-    --nav-pad-x: 18px;
+    --nav-pad-x: 16px;
   }
 
   .footer-wrap {
-    padding: 24px var(--nav-pad-x) 16px;
+    padding: 22px var(--nav-pad-x) 16px;
   }
 
   .footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0;
+    gap: 22px 20px;
     padding-bottom: 18px;
   }
 
   .footer-brand {
     grid-column: 1 / -1;
-    padding: 0 0 18px;
-    border-left: 0;
+    padding: 0 0 14px;
+    border: 0;
     border-bottom: 1px solid var(--divider);
   }
 
   .brand-desc {
     max-width: 100%;
+    text-align: left;
+  }
+
+  .social-row {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 6px;
+    margin-bottom: 2px;
+  }
+
+  .social-row a {
+    flex: 1 1 0;
+    min-width: 0;
+    gap: 4px;
+  }
+
+  .social-row a i {
+    width: 22px;
+    height: 22px;
+    font-size: 20px;
+    line-height: 22px;
+  }
+
+  .social-row a span {
+    font-size: 11.5px;
   }
 
   .footer-col {
-    padding: 16px 14px;
-    border-left: 0;
-    border-bottom: 1px solid var(--divider);
+    padding: 0;
+    border: 0;
   }
 
-  /* Odd columns = left column, Even columns = right column with clean vertical divider */
-  .footer-col:nth-of-type(odd) {
-    padding-left: 0;
-    border-right: 1px solid var(--divider);
-  }
-
-  .footer-col:nth-of-type(even) {
-    padding-right: 0;
-  }
-
-  /* Remove bottom border on the last row */
-  .footer-col:nth-last-child(-n+2) {
-    border-bottom: 0;
-    padding-bottom: 4px;
-  }
-
+  .footer-col a,
+  .footer-col .link-btn,
   .contact-address,
+  .contact-phone,
+  .contact-hours,
   .mail-btn {
     white-space: normal;
-    word-break: break-word;
+    word-break: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .contact-address {
+    max-width: 100%;
+  }
+
+  .contact-rule {
+    margin: 12px 0;
   }
 }
 
@@ -475,23 +497,34 @@
     font-size: 22px;
   }
 
-  .social-row {
-    gap: 14px;
-    flex-wrap: wrap;
+  .footer-grid {
+    gap: 20px 16px;
   }
 
   .footer-col h3 {
     font-size: 15px;
+    margin-bottom: 10px;
   }
 
   .footer-col .sub-heading {
     font-size: 14.5px;
+    margin-bottom: 8px;
+  }
+
+  .footer-col ul {
+    gap: 6px;
   }
 
   .footer-col a,
   .footer-col .link-btn,
   .contact-address,
+  .contact-phone,
   .mail-btn {
-    font-size: 13px;
+    font-size: 12.5px;
+    line-height: 1.42;
+  }
+
+  .contact-hours {
+    font-size: 11px;
   }
 }
