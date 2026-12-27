@@ -40,11 +40,17 @@ export class FooterComponent {
   ];
 
   readonly resourceLinks: readonly FooterLink[] = [
-    { label: 'Products – Integro', path: '/products' },
     { label: 'Case Studies', path: '/case-studies' },
     { label: 'Blogs & Insights', path: '/blog' },
     { label: 'Our Approach', path: '/about', fragment: 'approach' },
     { label: 'FAQs', path: '/faq' }
+  ];
+
+  readonly productLinks: readonly string[] = [
+    'Task & Productivity Suite',
+    'University Management System',
+    'Pharmacy & Inventory Suite',
+    'CRM & Lead Automation Suite'
   ];
 
   openInquiry(subject: string): void {
