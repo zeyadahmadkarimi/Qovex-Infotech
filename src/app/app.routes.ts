@@ -12,7 +12,7 @@ import { CareersComponent } from './features/company/careers/careers.component';
 import { ProductsComponent } from './features/company/products/products.component';
 
 // Services — New Components
-import { WebsiteDevelopment as WebsiteDevelopmentComponent } from './features/services/websiteDevelopment/websiteDevelopment.component';
+import { WebsiteDevelopmentComponent } from './features/services/websiteDevelopment/websiteDevelopment.component';
 import { DigitalMarketing as DigitalMarketingComponent } from './features/services/digitalMarketing/digitalMarketing.component';
 import { EcommerceDevelopment as EcommerceDevelopmentComponent } from './features/services/ecommerceDevelopment/ecommerceDevelopment.component';
 import { SeoAiOptimisation as SeoAiOptimisationComponent } from './features/services/seoAiOptimisation/seoAiOptimisation.component';

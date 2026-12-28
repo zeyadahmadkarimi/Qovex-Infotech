@@ -1,1 +1,141 @@
-<p>website-development works!</p>
+<section class="qvx-wd" aria-labelledby="wd-title">
+  <div class="qvx-wrap">
+    <nav class="qvx-crumb" aria-label="Breadcrumb">
+      <a routerLink="/">Home</a>
+      <span>/</span>
+      <a routerLink="/services">Services</a>
+      <span>/</span>
+      <span aria-current="page">Website Development</span>
+    </nav>
+
+    <header class="qvx-hero">
+      <div class="qvx-hero-left">
+        <p class="qvx-eyebrow">Website Development</p>
+        <h1 id="wd-title">
+          Scalable <span class="qvx-em">Web Platforms</span>
+        </h1>
+      </div>
+      <div class="qvx-hero-right">
+        <p class="qvx-lead">
+          Corporate sites, portals, and custom web apps built with Angular, ASP.NET Core, and SQL.
+        </p>
+        <div class="qvx-actions">
+          <a class="qvx-btn qvx-btn-solid" href="#inquiry">Request Scope</a>
+          <a class="qvx-btn qvx-btn-link" href="#faq">FAQs</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="qvx-stack-strip" aria-label="Core stack">
+      <div class="qvx-stack-item" *ngFor="let s of stack">
+        <span class="qvx-stack-label">{{ s.group }}</span>
+        <strong>{{ s.items }}</strong>
+      </div>
+    </section>
+
+    <section class="qvx-section" aria-labelledby="tracks-heading">
+      <h2 id="tracks-heading" class="qvx-h2">What We Build</h2>
+      <div class="qvx-matrix">
+        <article class="qvx-matrix-row" *ngFor="let t of tracks">
+          <span class="qvx-num">{{ t.num }}</span>
+          <h3>{{ t.title }}</h3>
+          <p>{{ t.scope }}</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="qvx-section" aria-labelledby="process-heading">
+      <h2 id="process-heading" class="qvx-h2">Delivery</h2>
+      <div class="qvx-timeline">
+        <div class="qvx-phase" *ngFor="let p of phases">
+          <span class="qvx-phase-num">Phase {{ p.step }}</span>
+          <h3>{{ p.title }}</h3>
+          <p>{{ p.detail }}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8-Item Enterprise FAQ Accordion (Unchanged) -->
+    <section class="qvx-section" id="faq" aria-labelledby="faq-heading">
+      <div class="qvx-faq-layout">
+        <div class="qvx-faq-intro">
+          <p class="qvx-eyebrow">FAQs</p>
+          <h2 id="faq-heading" class="qvx-h2">Common Questions</h2>
+          <p class="qvx-sub">
+            Straight answers on ownership, timelines, stack choices, and post-launch support.
+          </p>
+        </div>
+
+        <div class="qvx-faq-list">
+          <div
+            class="qvx-faq-item"
+            *ngFor="let faq of faqs; let i = index"
+            [class.is-open]="openFaqIndex() === i"
+          >
+            <button
+              type="button"
+              class="qvx-faq-trigger"
+              (click)="toggleFaq(i)"
+              [attr.aria-expanded]="openFaqIndex() === i"
+            >
+              <span>{{ faq.question }}</span>
+              <span class="qvx-faq-icon" aria-hidden="true">
+                {{ openFaqIndex() === i ? '−' : '+' }}
+              </span>
+            </button>
+            <div class="qvx-faq-panel" *ngIf="openFaqIndex() === i">
+              <p>{{ faq.answer }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="qvx-inquiry" id="inquiry" aria-labelledby="inq-heading">
+      <div class="qvx-inq-copy">
+        <p class="qvx-eyebrow">Inquiry</p>
+        <h2 id="inq-heading" class="qvx-h2">Request Scope</h2>
+      </div>
+
+      <form class="qvx-form" [formGroup]="inquiryForm" (ngSubmit)="submitInquiry()" novalidate>
+        <div class="qvx-row-2">
+          <label>
+            <span>Name</span>
+            <input type="text" formControlName="fullName" placeholder="Your name" />
+          </label>
+          <label>
+            <span>Work Email</span>
+            <input type="email" formControlName="workEmail" placeholder="name@company.com" />
+          </label>
+        </div>
+
+        <div class="qvx-row-2">
+          <label>
+            <span>Organization</span>
+            <input type="text" formControlName="company" placeholder="Company name" />
+          </label>
+          <label>
+            <span>Project Type</span>
+            <select formControlName="scopeType">
+              <option value="Corporate Website">Corporate Website</option>
+              <option value="Web Application & Portal">Web Application &amp; Portal</option>
+              <option value="API & System Integration">API &amp; System Integration</option>
+            </select>
+          </label>
+        </div>
+
+        <label>
+          <span>Brief</span>
+          <textarea rows="2" formControlName="notes" placeholder="Pages, logins, integrations..."></textarea>
+        </label>
+
+        <button class="qvx-btn qvx-btn-solid" type="submit">Submit</button>
+
+        <p class="qvx-msg err" *ngIf="submitted() && inquiryForm.invalid">
+          Enter name, valid email, and organization.
+        </p>
+        <p class="qvx-msg ok" role="status" *ngIf="statusMessage()">{{ statusMessage() }}</p>
+      </form>
+    </section>
+  </div>
+</section>
