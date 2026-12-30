@@ -10,7 +10,6 @@
   --nav-h: 74px;
   --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-snap: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-exit: cubic-bezier(0.4, 0, 0.2, 1);
 
   display: block;
   background: var(--bg);
@@ -1660,16 +1659,16 @@
 .qvx-bottom-cta-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; flex-shrink: 0; }
 
 /* ==========================================
-   16. UNIQUE MULTI-DIRECTIONAL FLUID MOTION
+   16. PURE CSS FLUID MOTION (NO TS OBSERVER)
 ========================================== */
 .qvx-fluid-hero .qvx-hero-content {
-  animation: qvxHeroSettle 0.85s var(--ease-snap) both;
+  animation: qvxHeroSettle 0.7s var(--ease-snap) both;
 }
 
 @keyframes qvxHeroSettle {
   from {
     opacity: 0;
-    transform: translate3d(-24px, 16px, 0);
+    transform: translate3d(-18px, 12px, 0);
   }
   to {
     opacity: 1;
@@ -1677,116 +1676,115 @@
   }
 }
 
-.qvx-reveal {
-  opacity: 0;
-  will-change: transform, opacity;
-  transition:
-    transform 0.78s var(--ease-fluid),
-    opacity 0.56s var(--ease-fluid),
-    clip-path 0.78s var(--ease-fluid);
-}
-
-.qvx-reveal--up { transform: translate3d(0, 32px, 0); }
-.qvx-reveal--rtl { transform: translate3d(52px, 0, 0); }
-.qvx-reveal--ltr { transform: translate3d(-52px, 0, 0); }
-.qvx-reveal--diag { transform: translate3d(-32px, 28px, 0) scale(0.985); }
-.qvx-reveal--zoom { transform: translate3d(0, 12px, 0) scale(0.955); }
-.qvx-reveal--curtain {
-  transform: translate3d(0, 18px, 0);
-  clip-path: inset(0 0 14% 0 round 6px);
-}
-
-.qvx-reveal.is-visible {
-  opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
-  clip-path: inset(0 0 0% 0 round 0);
-}
-
-.qvx-reveal.is-leaving {
-  opacity: 0;
-  transform: translate3d(-22px, -20px, 0) scale(0.985);
-  transition:
-    transform 0.38s var(--ease-exit),
-    opacity 0.28s var(--ease-exit);
-}
-
 .qvx-rtl-enter {
-  animation: qvxSlideRtl 0.36s var(--ease-snap) both;
+  animation: qvxSlideRtl 0.32s var(--ease-snap) both;
 }
 
 @keyframes qvxSlideRtl {
-  from { opacity: 0; transform: translate3d(30px, 0, 0); }
-  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+  from {
+    opacity: 0;
+    transform: translate3d(24px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
 
-.qvx-reveal.is-visible .qvx-matrix-item { animation: qvxChildUp 0.58s var(--ease-fluid) both; }
-.qvx-reveal.is-visible .qvx-showcase-primary { animation: qvxChildLtr 0.68s var(--ease-snap) both; }
-.qvx-reveal.is-visible .qvx-showcase-item { animation: qvxChildRtl 0.62s var(--ease-snap) both; }
-.qvx-reveal.is-visible .qvx-process-card { animation: qvxChildDiag 0.56s var(--ease-fluid) both; }
-.qvx-reveal.is-visible .qvx-engagement-card,
-.qvx-reveal.is-visible .qvx-quality-card { animation: qvxChildZoom 0.52s var(--ease-fluid) both; }
+@supports (animation-timeline: view()) {
+  .qvx-build-section,
+  .qvx-compare-section,
+  .qvx-work-section,
+  .qvx-engagement-section,
+  .qvx-process-section,
+  .qvx-integrations-section,
+  .qvx-industries-section,
+  .qvx-standards-section,
+  .qvx-migration-section,
+  .qvx-why-section,
+  .qvx-stack-intro,
+  .qvx-technologies,
+  .qvx-inquiry {
+    animation-fill-mode: both;
+    animation-timing-function: var(--ease-fluid);
+    animation-timeline: view();
+    animation-range: entry 0% cover 28%;
+  }
 
-.qvx-reveal.is-visible .qvx-matrix-item:nth-child(2),
-.qvx-reveal.is-visible .qvx-showcase-item:nth-child(2),
-.qvx-reveal.is-visible .qvx-process-card:nth-child(2),
-.qvx-reveal.is-visible .qvx-engagement-card:nth-child(2),
-.qvx-reveal.is-visible .qvx-quality-card:nth-child(2) { animation-delay: 0.07s; }
+  .qvx-build-section,
+  .qvx-industries-section,
+  .qvx-stack-intro {
+    animation-name: qvxViewUp;
+  }
 
-.qvx-reveal.is-visible .qvx-matrix-item:nth-child(3),
-.qvx-reveal.is-visible .qvx-process-card:nth-child(3),
-.qvx-reveal.is-visible .qvx-engagement-card:nth-child(3),
-.qvx-reveal.is-visible .qvx-quality-card:nth-child(3) { animation-delay: 0.14s; }
+  .qvx-compare-section,
+  .qvx-process-section,
+  .qvx-inquiry {
+    animation-name: qvxViewZoom;
+  }
 
-.qvx-reveal.is-visible .qvx-matrix-item:nth-child(4),
-.qvx-reveal.is-visible .qvx-process-card:nth-child(4),
-.qvx-reveal.is-visible .qvx-quality-card:nth-child(4) { animation-delay: 0.21s; }
+  .qvx-work-section,
+  .qvx-integrations-section,
+  .qvx-why-section {
+    animation-name: qvxViewRtl;
+  }
 
-.qvx-reveal.is-visible .qvx-matrix-item:nth-child(5),
-.qvx-reveal.is-visible .qvx-process-card:nth-child(5) { animation-delay: 0.26s; }
-.qvx-reveal.is-visible .qvx-process-card:nth-child(6) { animation-delay: 0.31s; }
-.qvx-reveal.is-visible .qvx-process-card:nth-child(7) { animation-delay: 0.36s; }
-.qvx-reveal.is-visible .qvx-process-card:nth-child(8) { animation-delay: 0.41s; }
+  .qvx-engagement-section,
+  .qvx-migration-section,
+  .qvx-technologies {
+    animation-name: qvxViewLtr;
+  }
 
-@keyframes qvxChildUp {
-  from { opacity: 0; transform: translate3d(0, 22px, 0); }
-  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+  .qvx-standards-section {
+    animation-name: qvxViewDiag;
+  }
 }
 
-@keyframes qvxChildLtr {
-  from { opacity: 0; transform: translate3d(-34px, 0, 0); }
-  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+@keyframes qvxViewUp {
+  from { opacity: 0.25; transform: translate3d(0, 24px, 0); }
+  to   { opacity: 1;    transform: translate3d(0, 0, 0); }
 }
 
-@keyframes qvxChildRtl {
-  from { opacity: 0; transform: translate3d(34px, 0, 0); }
-  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+@keyframes qvxViewZoom {
+  from { opacity: 0.35; transform: scale(0.975); }
+  to   { opacity: 1;    transform: scale(1); }
 }
 
-@keyframes qvxChildDiag {
-  from { opacity: 0; transform: translate3d(-18px, 18px, 0); }
-  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+@keyframes qvxViewRtl {
+  from { opacity: 0.25; transform: translate3d(32px, 0, 0); }
+  to   { opacity: 1;    transform: translate3d(0, 0, 0); }
 }
 
-@keyframes qvxChildZoom {
-  from { opacity: 0; transform: scale(0.95); }
-  to   { opacity: 1; transform: scale(1); }
+@keyframes qvxViewLtr {
+  from { opacity: 0.25; transform: translate3d(-32px, 0, 0); }
+  to   { opacity: 1;    transform: translate3d(0, 0, 0); }
+}
+
+@keyframes qvxViewDiag {
+  from { opacity: 0.25; transform: translate3d(-16px, 20px, 0); }
+  to   { opacity: 1;    transform: translate3d(0, 0, 0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .qvx-fluid-hero .qvx-hero-content,
-  .qvx-reveal,
   .qvx-rtl-enter,
-  .qvx-reveal.is-visible .qvx-matrix-item,
-  .qvx-reveal.is-visible .qvx-showcase-primary,
-  .qvx-reveal.is-visible .qvx-showcase-item,
-  .qvx-reveal.is-visible .qvx-process-card,
-  .qvx-reveal.is-visible .qvx-engagement-card,
-  .qvx-reveal.is-visible .qvx-quality-card {
+  .qvx-build-section,
+  .qvx-compare-section,
+  .qvx-work-section,
+  .qvx-engagement-section,
+  .qvx-process-section,
+  .qvx-integrations-section,
+  .qvx-industries-section,
+  .qvx-standards-section,
+  .qvx-migration-section,
+  .qvx-why-section,
+  .qvx-stack-intro,
+  .qvx-technologies,
+  .qvx-inquiry {
     animation: none !important;
-    transition: none !important;
+    animation-timeline: auto !important;
     opacity: 1 !important;
     transform: none !important;
-    clip-path: none !important;
   }
 }
 
