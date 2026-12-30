@@ -1,98 +1,32 @@
 <section class="qvx-wd" aria-labelledby="wd-title">
-  <div class="qvx-wrap">
 
-    <!-- Breadcrumb -->
-    <nav class="qvx-crumb" aria-label="Breadcrumb">
-      <a routerLink="/">Home</a>
-      <span>/</span>
-      <a routerLink="/services">Services</a>
-      <span>/</span>
-      <span aria-current="page">Website Development</span>
-    </nav>
+  <!-- Full-bleed Hero (Exact Minimal Dark Navy + Subtle Diagonal Lines) -->
+  <header class="qvx-hero" aria-labelledby="wd-title">
+    <div class="qvx-hero-lines" aria-hidden="true"></div>
 
-    <!-- Hero -->
-    <header class="qvx-hero">
-      <div class="qvx-hero-main">
-        <p class="qvx-eyebrow">
-          <i class="bi bi-globe2"></i>
-          Website Development
-        </p>
+    <div class="qvx-hero-inner">
+      <!-- Breadcrumb — Top Right -->
+      <nav class="qvx-crumb" aria-label="Breadcrumb">
+        <ng-container *ngFor="let item of heroConfig.breadcrumbs; let last = last">
+          <a *ngIf="!last && item.route" [routerLink]="item.route">{{ item.label }}</a>
+          <span *ngIf="!last" aria-hidden="true">/</span>
+          <span *ngIf="last" aria-current="page">{{ item.label }}</span>
+        </ng-container>
+      </nav>
 
+      <!-- Main Heading + Exact 5-Line Subtext -->
+      <div class="qvx-hero-content">
         <h1 id="wd-title">
-          Scalable Web<br />
-          <span class="qvx-em">Platforms.</span>
+          {{ heroConfig.titleLead }}<br />
+          <span>{{ heroConfig.titleAccent }}</span>
         </h1>
 
-        <p class="qvx-lead">
-          Corporate sites, portals, and web apps built with Angular,
-          ASP.NET Core, and SQL.
-        </p>
-
-        <div class="qvx-actions">
-          <a class="qvx-btn qvx-btn-solid" href="#inquiry">
-            Request Scope <i class="bi bi-arrow-up-right"></i>
-          </a>
-          <a class="qvx-btn-link" href="#faqs">FAQs</a>
-        </div>
+        <p class="qvx-lead">{{ heroConfig.subtext }}</p>
       </div>
+    </div>
+  </header>
 
-      <div class="qvx-hero-side">
-        <span class="qvx-side-index">01</span>
-        <p class="qvx-lead">
-          Custom, responsive and maintainable web experiences designed
-          around your business requirements.
-        </p>
-        <a class="qvx-btn-link" href="#stack-details">
-          Explore our technology
-        </a>
-      </div>
-    </header>
-
-    <!-- Technology Introduction -->
-    <section class="qvx-section qvx-stack-intro"
-      aria-labelledby="stack-heading">
-
-      <div class="qvx-section-heading">
-        <span class="qvx-section-number">01</span>
-        <h2 id="stack-heading" class="qvx-h2">Tech Stack</h2>
-      </div>
-
-      <div class="qvx-stack-intro-content">
-        <p class="qvx-stack-copy">{{ techStackParagraph }}</p>
-      </div>
-    </section>
-
-    <!-- Technologies -->
-    <section class="qvx-section qvx-technologies"
-      id="stack-details"
-      aria-labelledby="stack-details-heading">
-
-      <div class="qvx-section-heading">
-        <span class="qvx-section-number">02</span>
-        <h2 id="stack-details-heading" class="qvx-h2">
-          Technologies We Use
-        </h2>
-      </div>
-
-      <div class="qvx-stack-guides">
-        <article class="qvx-stack-block"
-          *ngFor="let item of stackGuides">
-
-          <div class="qvx-stack-heading">
-            <i class="bi {{ item.icon }} qvx-ico"></i>
-            <h3>{{ item.title }}</h3>
-          </div>
-
-          <div class="qvx-stack-content">
-            <p class="qvx-stack-desc">{{ item.description }}</p>
-
-            <ul class="qvx-stack-points">
-              <li *ngFor="let pt of item.points">{{ pt }}</li>
-            </ul>
-          </div>
-        </article>
-      </div>
-    </section>
+  <div class="qvx-wrap">
 
     <!-- What We Build -->
     <section class="qvx-section qvx-build-section"
@@ -118,10 +52,9 @@
           <i class="bi bi-building qvx-ico" aria-hidden="true"></i>
           <h3>Corporate Websites</h3>
           <p>
-            Build a strong digital presence with professionally designed
-            company websites, brand portfolios, service pages and
-            content-managed platforms that communicate your business
-            identity and attract potential customers.
+            Company sites, brand portfolios, service pages, and manageable
+            content structures built to present offerings clearly and route
+            qualified leads.
           </p>
         </article>
 
@@ -129,9 +62,8 @@
           <i class="bi bi-window-stack qvx-ico" aria-hidden="true"></i>
           <h3>Web Applications &amp; Portals</h3>
           <p>
-            Develop interactive web platforms with secure user accounts,
-            customer portals, employee dashboards, administrative panels
-            and role-based access to simplify everyday digital workflows.
+            Customer workspaces, staff dashboards, and admin consoles with
+            authenticated sessions, scoped permissions, and exportable records.
           </p>
         </article>
 
@@ -139,9 +71,8 @@
           <i class="bi bi-diagram-3 qvx-ico" aria-hidden="true"></i>
           <h3>API &amp; System Integrations</h3>
           <p>
-            Connect your business applications through custom REST APIs,
-            third-party services, payment gateways and database integrations
-            to enable reliable communication and seamless data exchange.
+            REST endpoints, webhook handlers, and data sync bridges that
+            connect existing tools without manual CSV transfers.
           </p>
         </article>
 
@@ -149,9 +80,8 @@
           <i class="bi bi-cart3 qvx-ico" aria-hidden="true"></i>
           <h3>E-commerce Platforms</h3>
           <p>
-            Launch online stores with product catalogues, shopping carts,
-            secure payment integration, inventory tracking and order
-            management tools designed to support your online sales.
+            Catalog storefronts with variant pricing, checkout flows,
+            stock synchronization, and order lifecycle tracking.
           </p>
         </article>
 
@@ -159,13 +89,136 @@
           <i class="bi bi-gear-wide-connected qvx-ico" aria-hidden="true"></i>
           <h3>Custom Business Software</h3>
           <p>
-            Turn business-specific requirements into tailored software
-            with automated workflows, operational modules, reporting tools
-            and management systems that improve efficiency and control.
+            Tailored operational modules for approvals, billing, reporting,
+            and multi-location workflows that off-the-shelf tools cannot fit.
           </p>
         </article>
 
       </div>
+    </section>
+
+    <!-- Templates vs. Custom Engineering (Emerald Card-Free Folder-Tab Frame) -->
+    <section class="qvx-section qvx-compare-section" aria-labelledby="compare-heading">
+      <div class="qvx-editorial-heading">
+        <h2 id="compare-heading" class="qvx-h2">Templates vs. Custom Engineering</h2>
+        <p class="qvx-section-intro">
+          Compare trade-offs across speed, stability, security, and ownership.
+        </p>
+      </div>
+
+      <div class="qvx-tabs" role="tablist" aria-label="Architectural comparison dimensions">
+        <button
+          *ngFor="let tab of comparisonTabs; let i = index"
+          #cmpTabBtn
+          type="button"
+          role="tab"
+          class="qvx-tab-btn"
+          [class.is-active]="activeComparisonIndex() === i"
+          [attr.aria-selected]="activeComparisonIndex() === i"
+          [attr.tabindex]="activeComparisonIndex() === i ? 0 : -1"
+          [attr.id]="'qvx-cmp-tab-' + i"
+          [attr.aria-controls]="'qvx-cmp-panel-' + i"
+          (click)="selectComparisonTab(i)"
+          (keydown)="onComparisonTabKeydown($event, i)">
+          {{ tab.label }}
+        </button>
+      </div>
+
+      <div
+        class="qvx-compare-grid"
+        role="tabpanel"
+        [attr.id]="'qvx-cmp-panel-' + activeComparisonIndex()"
+        [attr.aria-labelledby]="'qvx-cmp-tab-' + activeComparisonIndex()">
+
+        <article class="qvx-compare-column">
+          <span class="qvx-compare-label">
+            {{ activeComparisonTab.template.badge }}
+          </span>
+          <div class="qvx-compare-icon" aria-hidden="true">
+            <i class="bi {{ activeComparisonTab.template.icon }}"></i>
+          </div>
+          <h3>{{ activeComparisonTab.template.headline }}</h3>
+          <p>{{ activeComparisonTab.template.description }}</p>
+          <ol>
+            <li *ngFor="let pt of activeComparisonTab.template.points">{{ pt }}</li>
+          </ol>
+          <p class="qvx-compare-metric">
+            {{ activeComparisonTab.template.metric }}
+          </p>
+        </article>
+
+        <article class="qvx-compare-column qvx-compare-featured">
+          <span class="qvx-compare-label">
+            {{ activeComparisonTab.qovex.badge }}
+          </span>
+          <div class="qvx-compare-icon" aria-hidden="true">
+            <i class="bi {{ activeComparisonTab.qovex.icon }}"></i>
+          </div>
+          <h3>{{ activeComparisonTab.qovex.headline }}</h3>
+          <p>{{ activeComparisonTab.qovex.description }}</p>
+          <ol>
+            <li *ngFor="let pt of activeComparisonTab.qovex.points">{{ pt }}</li>
+          </ol>
+          <p class="qvx-compare-metric">
+            <i class="bi bi-shield-check" aria-hidden="true"></i>
+            {{ activeComparisonTab.qovex.metric }}
+          </p>
+        </article>
+
+      </div>
+
+      <div class="qvx-compare-footer">
+        <i class="bi bi-lock" aria-hidden="true"></i>
+        <span>Full repository handover on delivery; see Engagement Models and FAQs for billing details.</span>
+      </div>
+    </section>
+
+    <!-- Selected Builds -->
+    <section class="qvx-section qvx-work-section" aria-labelledby="work-heading">
+      <div class="qvx-editorial-heading">
+        <p class="qvx-eyebrow">SELECTED WORK</p>
+        <h2 id="work-heading" class="qvx-h2">Selected Builds</h2>
+      </div>
+      <div class="qvx-case-grid">
+        <article class="qvx-case-card">
+          <h3>Integro</h3>
+          <dl>
+            <div><dt>Problem</dt><dd>Fragmented task boards and slow browser-only coordination across teams.</dd></div>
+            <div><dt>Architecture</dt><dd>Angular PWA with service-worker caching, auth guards, and desktop packaging.</dd></div>
+            <div><dt>Outcome</dt><dd>Installable web and desktop task workspace with resilient state persistence.</dd></div>
+          </dl>
+        </article>
+        <article class="qvx-case-card">
+          <h3>ShopNow</h3>
+          <dl>
+            <div><dt>Problem</dt><dd>Catalog browsing and cart transitions losing speed on mid-range mobile devices.</dd></div>
+            <div><dt>Architecture</dt><dd>Modular storefront with lazy-loaded views, cart state, and lean media delivery.</dd></div>
+            <div><dt>Outcome</dt><dd>Predictable catalog navigation and checkout flow across viewports.</dd></div>
+          </dl>
+        </article>
+        <article class="qvx-case-card">
+          <h3>Pharmacy ERP / POS</h3>
+          <dl>
+            <div><dt>Problem</dt><dd>Counter billing, expiry tracking, and license checks handled across disconnected sheets.</dd></div>
+            <div><dt>Architecture</dt><dd>Angular + ASP.NET Core Web API + SQL Server with batch-wise stock and tier gating.</dd></div>
+            <div><dt>Outcome</dt><dd>Auditable counter billing, expiry alerts, and server-verified licensing.</dd></div>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <!-- Engagement Models -->
+    <section class="qvx-section qvx-engagement-section" aria-labelledby="engagement-heading">
+      <div class="qvx-editorial-heading">
+        <p class="qvx-eyebrow">WAYS TO WORK TOGETHER</p>
+        <h2 id="engagement-heading" class="qvx-h2">Engagement Models</h2>
+      </div>
+      <div class="qvx-engagement-grid">
+        <article class="qvx-engagement-card"><span class="qvx-card-index">01</span><h3>Corporate Launch</h3><p>Fixed-scope marketing or company website, responsive UI, SEO basics, and contact routing.</p></article>
+        <article class="qvx-engagement-card"><span class="qvx-card-index">02</span><h3>Web Application &amp; Portal</h3><p>Custom build with authentication, dashboards, and API integrations scoped to milestones.</p></article>
+        <article class="qvx-engagement-card"><span class="qvx-card-index">03</span><h3>Retainer &amp; Care</h3><p>Monthly SLA for security patches, dependency updates, performance checks, and incremental features.</p></article>
+      </div>
+      <p class="qvx-billing-note">Domain registration, cloud hosting, SSL, and third-party API usage are billed directly to the client.</p>
     </section>
 
     <!-- Software Development Process -->
@@ -287,79 +340,102 @@
       </div>
     </section>
 
-    <!-- Templates vs. Custom Engineering (Emerald Card-Free Folder-Tab Frame) -->
-    <section class="qvx-section qvx-compare-section" aria-labelledby="compare-heading">
+    <!-- Connected Workflows and APIs -->
+    <section class="qvx-section qvx-integrations-section" aria-labelledby="integrations-heading">
       <div class="qvx-editorial-heading">
-        <h2 id="compare-heading" class="qvx-h2">Templates vs. Custom Engineering</h2>
-        <p class="qvx-section-intro">
-          Compare trade-offs across speed, stability, security, and ownership.
+        <p class="qvx-eyebrow">CONNECTED SYSTEMS</p>
+        <h2 id="integrations-heading" class="qvx-h2">Connected Workflows &amp; Third-Party APIs</h2>
+      </div>
+      <div class="qvx-tag-grid">
+        <div class="qvx-integration-tag">
+          <strong>Payment Gateways</strong>
+          <span>Razorpay, Stripe, UPI webhooks and settlement reconciliation</span>
+        </div>
+        <div class="qvx-integration-tag">
+          <strong>Business Systems</strong>
+          <span>GST invoicing, ledger exports, ERP / CRM sync</span>
+        </div>
+        <div class="qvx-integration-tag">
+          <strong>Customer Communication</strong>
+          <span>WhatsApp Business API, receipts, OTP and alert routing</span>
+        </div>
+        <div class="qvx-integration-tag">
+          <strong>Measurement &amp; Monitoring</strong>
+          <span>Analytics, Search Console, uptime and runtime telemetry</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Industries We Serve (Split Ledger Header + Static Image Hover Scrim) -->
+    <section class="qvx-section qvx-industries-section" aria-labelledby="industries-heading">
+      <div class="qvx-industries-header">
+        <h2 id="industries-heading" class="qvx-h2">Industries We Serve</h2>
+        <p class="qvx-industries-note">
+          Tailored web platforms, billing portals, and APIs built for business scale.
         </p>
       </div>
 
-      <div class="qvx-tabs" role="tablist" aria-label="Architectural comparison dimensions">
-        <button
-          *ngFor="let tab of comparisonTabs; let i = index"
-          #cmpTabBtn
-          type="button"
-          role="tab"
-          class="qvx-tab-btn"
-          [class.is-active]="activeComparisonIndex() === i"
-          [attr.aria-selected]="activeComparisonIndex() === i"
-          [attr.tabindex]="activeComparisonIndex() === i ? 0 : -1"
-          [attr.id]="'qvx-cmp-tab-' + i"
-          [attr.aria-controls]="'qvx-cmp-panel-' + i"
-          (click)="selectComparisonTab(i)"
-          (keydown)="onComparisonTabKeydown($event, i)">
-          {{ tab.label }}
-        </button>
-      </div>
-
       <div
-        class="qvx-compare-grid"
-        role="tabpanel"
-        [attr.id]="'qvx-cmp-panel-' + activeComparisonIndex()"
-        [attr.aria-labelledby]="'qvx-cmp-tab-' + activeComparisonIndex()">
+        #industriesTrack
+        class="qvx-industries-track"
+        role="region"
+        aria-label="Industries we serve"
+        (scroll)="onIndustriesScroll()">
 
-        <article class="qvx-compare-column">
-          <span class="qvx-compare-label">
-            {{ activeComparisonTab.template.badge }}
-          </span>
-          <div class="qvx-compare-icon" aria-hidden="true">
-            <i class="bi {{ activeComparisonTab.template.icon }}"></i>
-          </div>
-          <h3>{{ activeComparisonTab.template.headline }}</h3>
-          <p>{{ activeComparisonTab.template.description }}</p>
-          <ol>
-            <li *ngFor="let pt of activeComparisonTab.template.points">{{ pt }}</li>
-          </ol>
-          <p class="qvx-compare-metric">
-            {{ activeComparisonTab.template.metric }}
-          </p>
-        </article>
+        <article
+          class="qvx-industry-card"
+          *ngFor="let item of industries"
+          [class]="'qvx-industry-card--' + item.accent"
+          tabindex="0">
 
-        <article class="qvx-compare-column qvx-compare-featured">
-          <span class="qvx-compare-label">
-            {{ activeComparisonTab.qovex.badge }}
-          </span>
-          <div class="qvx-compare-icon" aria-hidden="true">
-            <i class="bi {{ activeComparisonTab.qovex.icon }}"></i>
+          <img
+            class="qvx-industry-bg"
+            [src]="item.image"
+            [alt]="item.imageAlt"
+            [style.objectPosition]="item.objectPosition || '50% 50%'"
+            loading="lazy"
+          />
+
+          <div class="qvx-industry-scrim" aria-hidden="true"></div>
+
+          <div class="qvx-industry-content">
+            <div class="qvx-industry-body">
+              <h3>
+                <span>{{ item.title }}</span>
+                <i class="bi bi-chevron-right qvx-industry-chevron" aria-hidden="true"></i>
+              </h3>
+              <p class="qvx-industry-summary">{{ item.summary }}</p>
+            </div>
           </div>
-          <h3>{{ activeComparisonTab.qovex.headline }}</h3>
-          <p>{{ activeComparisonTab.qovex.description }}</p>
-          <ol>
-            <li *ngFor="let pt of activeComparisonTab.qovex.points">{{ pt }}</li>
-          </ol>
-          <p class="qvx-compare-metric">
-            <i class="bi bi-shield-check" aria-hidden="true"></i>
-            {{ activeComparisonTab.qovex.metric }}
-          </p>
+
         </article>
 
       </div>
 
-      <div class="qvx-compare-footer">
-        <i class="bi bi-lock" aria-hidden="true"></i>
-        <span>Client-owned billing: domains, hosting, and APIs remain in your account.</span>
+      <div class="qvx-industries-footer">
+        <div class="qvx-industries-progress" aria-hidden="true">
+          <span
+            class="qvx-industries-progress-fill"
+            [style.width.%]="industriesProgress()">
+          </span>
+        </div>
+
+        <div class="qvx-industries-nav">
+          <button
+            type="button"
+            class="qvx-track-arrow"
+            aria-label="Previous industry"
+            (click)="scrollIndustries(-1)">
+            <i class="bi bi-arrow-left" aria-hidden="true"></i>
+          </button>
+          <button
+            type="button"
+            class="qvx-track-arrow qvx-track-arrow--solid"
+            aria-label="Next industry"
+            (click)="scrollIndustries(1)">
+            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -453,105 +529,6 @@
       </div>
     </section>
 
-    <!-- Connected Workflows and APIs -->
-    <section class="qvx-section qvx-integrations-section" aria-labelledby="integrations-heading">
-      <div class="qvx-editorial-heading">
-        <p class="qvx-eyebrow">CONNECTED SYSTEMS</p>
-        <h2 id="integrations-heading" class="qvx-h2">Connected Workflows &amp; Third-Party APIs</h2>
-      </div>
-      <div class="qvx-tag-grid">
-        <div class="qvx-integration-tag">
-          <strong>Payment Gateways</strong>
-          <span>Razorpay, Stripe, UPI webhooks</span>
-        </div>
-        <div class="qvx-integration-tag">
-          <strong>Business Systems</strong>
-          <span>Billing, GST, ERP / CRM sync</span>
-        </div>
-        <div class="qvx-integration-tag">
-          <strong>Customer Communication</strong>
-          <span>WhatsApp Business API, transactional email and SMS</span>
-        </div>
-        <div class="qvx-integration-tag">
-          <strong>Measurement &amp; Monitoring</strong>
-          <span>Analytics, Search Console, error telemetry</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Industries We Serve (Split Ledger Header + Static Image Hover Scrim) -->
-    <section class="qvx-section qvx-industries-section" aria-labelledby="industries-heading">
-      <div class="qvx-industries-header">
-        <h2 id="industries-heading" class="qvx-h2">Industries We Serve</h2>
-        <p class="qvx-industries-note">
-          Tailored web platforms, billing portals, and APIs built for business scale.
-        </p>
-      </div>
-
-      <div
-        #industriesTrack
-        class="qvx-industries-track"
-        role="region"
-        aria-label="Industries we serve"
-        (scroll)="onIndustriesScroll()">
-
-        <article
-          class="qvx-industry-card"
-          *ngFor="let item of industries"
-          [class]="'qvx-industry-card--' + item.accent"
-          tabindex="0">
-
-          <img
-            class="qvx-industry-bg"
-            [src]="item.image"
-            [alt]="item.imageAlt"
-            [style.objectPosition]="item.objectPosition || '50% 50%'"
-            loading="lazy"
-          />
-
-          <div class="qvx-industry-scrim" aria-hidden="true"></div>
-
-          <div class="qvx-industry-content">
-            <div class="qvx-industry-body">
-              <h3>
-                <span>{{ item.title }}</span>
-                <i class="bi bi-chevron-right qvx-industry-chevron" aria-hidden="true"></i>
-              </h3>
-              <p class="qvx-industry-summary">{{ item.summary }}</p>
-            </div>
-          </div>
-
-        </article>
-
-      </div>
-
-      <div class="qvx-industries-footer">
-        <div class="qvx-industries-progress" aria-hidden="true">
-          <span
-            class="qvx-industries-progress-fill"
-            [style.width.%]="industriesProgress()">
-          </span>
-        </div>
-
-        <div class="qvx-industries-nav">
-          <button
-            type="button"
-            class="qvx-track-arrow"
-            aria-label="Previous industry"
-            (click)="scrollIndustries(-1)">
-            <i class="bi bi-arrow-left" aria-hidden="true"></i>
-          </button>
-          <button
-            type="button"
-            class="qvx-track-arrow qvx-track-arrow--solid"
-            aria-label="Next industry"
-            (click)="scrollIndustries(1)">
-            <i class="bi bi-arrow-right" aria-hidden="true"></i>
-          </button>
-        </div>
-      </div>
-    </section>
-
     <!-- Why Choose Qovex -->
     <section class="qvx-section qvx-why-section" aria-labelledby="why-heading">
       <div class="qvx-editorial-heading">
@@ -559,65 +536,63 @@
         <h2 id="why-heading" class="qvx-h2">Why Qovex Infotech</h2>
       </div>
       <ol class="qvx-pillars-list">
-        <li><span>01</span><p>Direct engineering communication</p></li>
-        <li><span>02</span><p>No account-manager telephone game</p></li>
-        <li><span>03</span><p>Strict TypeScript contracts</p></li>
-        <li><span>04</span><p>Modular Angular components</p></li>
-        <li><span>05</span><p>Clean separation of API, business logic, and database layers</p></li>
-        <li><span>06</span><p>Predictable milestone demos</p></li>
-        <li><span>07</span><p>Staging previews for review</p></li>
-        <li><span>08</span><p>Client-owned code, domains, cloud billing, and secrets</p></li>
-        <li><span>09</span><p>Documented project handoff</p></li>
-        <li><span>10</span><p>Defined post-launch bug-fix window</p></li>
+        <li><span>01</span><p>Direct engineering communication without sales relays</p></li>
+        <li><span>02</span><p>Strict TypeScript contracts across UI and API payloads</p></li>
+        <li><span>03</span><p>Modular standalone components for isolated updates</p></li>
+        <li><span>04</span><p>Layered separation of API, business logic, and storage</p></li>
+        <li><span>05</span><p>Weekly milestone demos on live environments</p></li>
+        <li><span>06</span><p>Shareable staging previews for stakeholder sign-off</p></li>
+        <li><span>07</span><p>Zero lock-in source code and Git history handover</p></li>
+        <li><span>08</span><p>Runbooks, env docs, and architecture handoff notes</p></li>
+        <li><span>09</span><p>Defined post-launch bug-fix stabilization window</p></li>
+        <li><span>10</span><p>Incremental module readiness as teams expand</p></li>
       </ol>
     </section>
 
-    <!-- Selected Builds -->
-    <section class="qvx-section qvx-work-section" aria-labelledby="work-heading">
-      <div class="qvx-editorial-heading">
-        <p class="qvx-eyebrow">SELECTED WORK</p>
-        <h2 id="work-heading" class="qvx-h2">Selected Builds</h2>
+    <!-- Technology Introduction -->
+    <section class="qvx-section qvx-stack-intro"
+      aria-labelledby="stack-heading">
+
+      <div class="qvx-section-heading">
+        <span class="qvx-section-number">01</span>
+        <h2 id="stack-heading" class="qvx-h2">Tech Stack</h2>
       </div>
-      <div class="qvx-case-grid">
-        <article class="qvx-case-card">
-          <h3>Integro</h3>
-          <dl>
-            <div><dt>Problem</dt><dd>Coordinate tasks and team workflows in one workspace.</dd></div>
-            <div><dt>Architecture</dt><dd>Angular PWA, offline-friendly state, and desktop packaging.</dd></div>
-            <div><dt>Outcome</dt><dd>An integrated task and workflow workspace.</dd></div>
-          </dl>
-        </article>
-        <article class="qvx-case-card">
-          <h3>ShopNow</h3>
-          <dl>
-            <div><dt>Problem</dt><dd>Present products and guide shoppers through a clear purchase flow.</dd></div>
-            <div><dt>Architecture</dt><dd>Responsive storefront with catalogue and cart experience.</dd></div>
-            <div><dt>Outcome</dt><dd>A focused storefront experience with efficient asset delivery.</dd></div>
-          </dl>
-        </article>
-        <article class="qvx-case-card">
-          <h3>Pharmacy ERP / POS</h3>
-          <dl>
-            <div><dt>Problem</dt><dd>Manage pharmacy billing, stock, and operational records.</dd></div>
-            <div><dt>Architecture</dt><dd>Multi-module billing, inventory, and license-aware workflows.</dd></div>
-            <div><dt>Outcome</dt><dd>Connected operational software for pharmacy workflows.</dd></div>
-          </dl>
-        </article>
+
+      <div class="qvx-stack-intro-content">
+        <p class="qvx-stack-copy">{{ techStackParagraph }}</p>
       </div>
     </section>
 
-    <!-- Engagement Models -->
-    <section class="qvx-section qvx-engagement-section" aria-labelledby="engagement-heading">
-      <div class="qvx-editorial-heading">
-        <p class="qvx-eyebrow">WAYS TO WORK TOGETHER</p>
-        <h2 id="engagement-heading" class="qvx-h2">Engagement Models</h2>
+    <!-- Technologies -->
+    <section class="qvx-section qvx-technologies"
+      id="stack-details"
+      aria-labelledby="stack-details-heading">
+
+      <div class="qvx-section-heading">
+        <span class="qvx-section-number">02</span>
+        <h2 id="stack-details-heading" class="qvx-h2">
+          Technologies We Use
+        </h2>
       </div>
-      <div class="qvx-engagement-grid">
-        <article class="qvx-engagement-card"><span class="qvx-card-index">01</span><h3>Corporate Launch</h3><p>Fixed-scope marketing or company website, responsive UI, SEO basics, and contact routing.</p></article>
-        <article class="qvx-engagement-card"><span class="qvx-card-index">02</span><h3>Web Application &amp; Portal</h3><p>Custom Angular + ASP.NET Core build, authentication/RBAC, dashboards, and API integrations.</p></article>
-        <article class="qvx-engagement-card"><span class="qvx-card-index">03</span><h3>Retainer &amp; Care</h3><p>Monthly SLA for security patches, dependency updates, performance checks, and incremental features.</p></article>
+
+      <div class="qvx-stack-guides">
+        <article class="qvx-stack-block"
+          *ngFor="let item of stackGuides">
+
+          <div class="qvx-stack-heading">
+            <i class="bi {{ item.icon }} qvx-ico"></i>
+            <h3>{{ item.title }}</h3>
+          </div>
+
+          <div class="qvx-stack-content">
+            <p class="qvx-stack-desc">{{ item.description }}</p>
+
+            <ul class="qvx-stack-points">
+              <li *ngFor="let pt of item.points">{{ pt }}</li>
+            </ul>
+          </div>
+        </article>
       </div>
-      <p class="qvx-billing-note">Domain registration, cloud hosting, SSL, and third-party API usage are billed directly to the client.</p>
     </section>
 
     <!-- FAQ -->
@@ -678,7 +653,6 @@
       id="inquiry"
       aria-labelledby="inq-heading">
 
-      <!-- Single Main Parent Container -->
       <div class="qvx-inquiry-container">
 
         <!-- LEFT CONTACT CONTENT -->
@@ -700,51 +674,31 @@
             with the right solution, timeline and cost estimate.
           </p>
 
-          <!-- Phone Contact Only -->
           <div class="qvx-contact-list">
-
             <div class="qvx-contact-item">
-
               <div class="qvx-contact-icon">
                 <i class="bi bi-telephone" aria-hidden="true"></i>
               </div>
-
               <div class="qvx-contact-info">
                 <strong>Talk to Our Team</strong>
                 <span>+91 98765 43210</span>
               </div>
-
             </div>
-
           </div>
 
-          <!-- Contact Benefits -->
           <div class="qvx-inquiry-points">
-
             <div class="qvx-inquiry-point">
               <i class="bi bi-lightning-charge" aria-hidden="true"></i>
-              <span>
-                Clear<br />
-                Communication
-              </span>
+              <span>Clear<br />Communication</span>
             </div>
-
             <div class="qvx-inquiry-point">
               <i class="bi bi-shield-check" aria-hidden="true"></i>
-              <span>
-                Confidential<br />
-                Discussion
-              </span>
+              <span>Confidential<br />Discussion</span>
             </div>
-
             <div class="qvx-inquiry-point">
               <i class="bi bi-calendar2-check" aria-hidden="true"></i>
-              <span>
-                Flexible<br />
-                Consultation
-              </span>
+              <span>Flexible<br />Consultation</span>
             </div>
-
           </div>
 
         </div>
@@ -764,10 +718,8 @@
 
             <div class="qvx-form-grid">
 
-              <!-- First Name -->
               <label class="qvx-field">
                 <span>First Name <b>*</b></span>
-
                 <input
                   type="text"
                   formControlName="firstName"
@@ -778,10 +730,8 @@
                 />
               </label>
 
-              <!-- Last Name -->
               <label class="qvx-field">
                 <span>Last Name <b>*</b></span>
-
                 <input
                   type="text"
                   formControlName="lastName"
@@ -792,10 +742,8 @@
                 />
               </label>
 
-              <!-- Phone Number -->
               <label class="qvx-field">
                 <span>Phone Number <b>*</b></span>
-
                 <input
                   type="tel"
                   formControlName="phone"
@@ -806,10 +754,8 @@
                 />
               </label>
 
-              <!-- Business Email -->
               <label class="qvx-field">
                 <span>Business Email <b>*</b></span>
-
                 <input
                   type="email"
                   formControlName="workEmail"
@@ -819,10 +765,8 @@
                 />
               </label>
 
-              <!-- Company and Service - Same Row -->
               <label class="qvx-field">
                 <span>Company / Organization</span>
-
                 <input
                   type="text"
                   formControlName="company"
@@ -833,56 +777,22 @@
 
               <label class="qvx-field">
                 <span>Service Interested In <b>*</b></span>
-
-                <select
-                  formControlName="scopeType"
-                  required>
-
+                <select formControlName="scopeType" required>
                   <option value="" disabled>Select a service</option>
-
-                  <option value="Website Development">
-                    Website Development
-                  </option>
-
-                  <option value="Custom Software Development">
-                    Custom Software Development
-                  </option>
-
-                  <option value="Web Application Development">
-                    Web Application Development
-                  </option>
-
-                  <option value="Mobile App Development">
-                    Mobile App Development
-                  </option>
-
-                  <option value="E-commerce Development">
-                    E-commerce Development
-                  </option>
-
-                  <option value="ERP / CRM Solutions">
-                    ERP / CRM Solutions
-                  </option>
-
-                  <option value="Digital Marketing">
-                    Digital Marketing
-                  </option>
-
-                  <option value="AI & Automation">
-                    AI &amp; Automation
-                  </option>
-
-                  <option value="Other">
-                    Other
-                  </option>
-
+                  <option value="Website Development">Website Development</option>
+                  <option value="Custom Software Development">Custom Software Development</option>
+                  <option value="Web Application Development">Web Application Development</option>
+                  <option value="Mobile App Development">Mobile App Development</option>
+                  <option value="E-commerce Development">E-commerce Development</option>
+                  <option value="ERP / CRM Solutions">ERP / CRM Solutions</option>
+                  <option value="Digital Marketing">Digital Marketing</option>
+                  <option value="AI & Automation">AI &amp; Automation</option>
+                  <option value="Other">Other</option>
                 </select>
               </label>
 
-              <!-- Budget -->
               <label class="qvx-field">
                 <span>Estimated Budget</span>
-
                 <select formControlName="budget">
                   <option value="">Select budget range</option>
                   <option value="Under ₹50,000">Under ₹50,000</option>
@@ -892,50 +802,40 @@
                 </select>
               </label>
 
-              <!-- Timeline -->
               <label class="qvx-field">
                 <span>Target Timeline</span>
-
                 <select formControlName="timeline">
                   <option value="">Select timeline</option>
-                  <option value="Immediate (Within 2 weeks)">Immediate (Within 2 weeks)</option>
-                  <option value="1 – 2 months">1 – 2 months</option>
+                  <option value="Immediate (2–4 weeks)">Immediate (2–4 weeks)</option>
+                  <option value="1–2 months">1–2 months</option>
                   <option value="3+ months">3+ months</option>
-                  <option value="Flexible">Flexible</option>
+                  <option value="Exploring">Exploring</option>
                 </select>
               </label>
 
-              <!-- Notes -->
-              <label class="qvx-field qvx-field-wide">
-                <span>Project Requirements <b>*</b></span>
-
-                <textarea
-                  formControlName="notes"
-                  placeholder="Briefly describe your goals, features, or integrations needed"
-                  minlength="10"
-                  required>
-                </textarea>
-              </label>
-
             </div>
 
-            <div class="qvx-form-footer">
-              <label class="qvx-consent">
-                <input type="checkbox" formControlName="consent" required />
-                <span>I agree to be contacted regarding this inquiry. Your details stay confidential.</span>
-              </label>
+            <label class="qvx-field qvx-field--full">
+              <span>Project Brief / Requirements <b>*</b></span>
+              <textarea
+                rows="4"
+                formControlName="notes"
+                placeholder="Share key pages, user roles, integrations, or workflow requirements..."
+                required
+              ></textarea>
+            </label>
 
-              <button type="submit" class="qvx-submit">
-                Submit Request
+            <label class="qvx-consent">
+              <input type="checkbox" formControlName="consent" required />
+              <span>I agree to Qovex Infotech contacting me regarding this inquiry.</span>
+            </label>
+
+            <div class="qvx-form-actions">
+              <button type="submit" class="qvx-btn qvx-btn-solid">
+                Submit Inquiry <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
               </button>
+              <p class="qvx-status" *ngIf="statusMessage()">{{ statusMessage() }}</p>
             </div>
-
-            <p class="qvx-msg err" *ngIf="submitted() && inquiryForm.invalid">
-              Please complete all required fields correctly before submitting.
-            </p>
-            <p class="qvx-msg ok" *ngIf="statusMessage()">
-              {{ statusMessage() }}
-            </p>
 
           </form>
 
@@ -943,23 +843,6 @@
 
       </div>
     </section>
-
-    <!-- Bottom CTA -->
-    <aside class="qvx-bottom-cta" aria-label="Start a project">
-      <div>
-        <p class="qvx-eyebrow">NEXT STEP</p>
-        <h2>Ready to scope your web platform?</h2>
-        <p>
-          Share your goals and get a written scope, timeline, and direct engineering estimate.
-        </p>
-      </div>
-      <div class="qvx-bottom-cta-actions">
-        <a class="qvx-btn qvx-btn-solid" href="#inquiry">
-          Request Scope <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
-        </a>
-        <a class="qvx-btn-link" href="#faqs">Read FAQs</a>
-      </div>
-    </aside>
 
   </div>
 </section>

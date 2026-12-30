@@ -3,6 +3,18 @@ import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 
+interface BreadcrumbItem {
+  label: string;
+  route?: string;
+}
+
+interface HeroConfig {
+  breadcrumbs: BreadcrumbItem[];
+  titleLead: string;
+  titleAccent: string;
+  subtext: string;
+}
+
 interface ServiceTrack {
   num: string;
   icon: string;
@@ -66,6 +78,18 @@ export class WebsiteDevelopmentComponent {
 
   @ViewChild('industriesTrack')
   private industriesTrack?: ElementRef<HTMLDivElement>;
+
+  readonly heroConfig: HeroConfig = {
+    breadcrumbs: [
+      { label: 'Home', route: '/' },
+      { label: 'Services', route: '/services' },
+      { label: 'Website Development' },
+    ],
+    titleLead: 'Website',
+    titleAccent: 'Development',
+    subtext:
+      'We develop professional websites and web applications that improve your online presence and support your business goals. Our team creates responsive, secure, and scalable solutions tailored to your requirements. From streamlining business operations to delivering better user experiences, we build websites that make everyday business easier.',
+  };
 
   readonly techStackParagraph =
     'Our website development stack is structured so every layer—frontend, styling, backend, database, and infrastructure—stays reliable under real-world business operations. On the frontend, we use Angular and TypeScript for strict typing, modular standalone components, reactive forms, and lazy-loaded routes that keep complex portals fast and maintainable. For visual design, responsive grids, and consistent spacing, we pair Bootstrap and Tailwind CSS utilities with scoped SCSS tokens, ensuring crisp alignment across desktop and mobile viewports. Lightweight Bootstrap Icons add clear visual cues without inflating bundle size. On the backend, ASP.NET Core Web API and C# power stateless REST endpoints, role-based access control (RBAC), session expiry, and clean separation of business logic. Data persistence runs on SQL Server, PostgreSQL, or MongoDB where needed, backed by parameterized queries, indexed tables, and smart pagination for steady performance under load. Encrypted authentication flows, activity audit logs, and regular dependency hygiene protect sensitive business and customer records. Finally, domains, cloud hosting, SSL certificates, payment gateways, and Git repositories remain under direct client billing and ownership from day one.';
@@ -355,7 +379,7 @@ export class WebsiteDevelopmentComponent {
     {
       title: 'Healthcare & Pharmacies',
       summary:
-        'Custom billing portals, batch-level inventory tracking, and automated expiry alerts built specifically for daily pharmacy counters. Role-based access (RBAC) keeps pharmacist, cashier, and administrator permissions strictly separated while structured audit logs record every edit, refund, and stock adjustment. The interface runs cleanly on desktops and tablets during peak hours without slow reloads or page freezes. Parameterized SQL queries and encrypted sessions keep sensitive patient and billing data protected at all times.',
+        'Counter billing portals, batch-wise expiry alerts, and pharmacist/cashier access controls built for high-volume dispensaries.',
       accent: 'surface',
       image: 'assets/images/industries/healthcarePharmacies.jpg',
       imageAlt: 'Laboratory microscope and healthcare diagnostic workflow',
@@ -364,7 +388,7 @@ export class WebsiteDevelopmentComponent {
     {
       title: 'Retail & Commerce',
       summary:
-        'Fast catalog storefronts with structured categories, variant pricing, discount rules, and clean checkout flows tuned for mobile buyers. Real-time payment webhooks for Razorpay, Stripe, and UPI sync order confirmation, GST-compliant billing, and dispatch tracking automatically. Multi-branch stock views help your teams prevent overselling and reconcile inventory across locations without spreadsheet handoffs. Lazy-loaded Angular routes keep browsing snappy and load times predictable even as your product catalog scales.',
+        'Variant catalogs, mobile checkout flows, GST invoices, and multi-branch stock reconciliation without spreadsheet handoffs.',
       accent: 'emerald',
       image: 'assets/images/industries/retailCommerce.jpg',
       imageAlt: 'Retail shopping bags and commerce checkout items',
@@ -373,7 +397,7 @@ export class WebsiteDevelopmentComponent {
     {
       title: 'Education & Institutes',
       summary:
-        'Unified admissions portals, fee payment tracking, and dedicated student, parent, or faculty dashboards organized around clear academic roles. Digital notices, document verification workflows, and attendance modules cut down repetitive manual paperwork across departments. Role-specific views ensure staff only see the records they are authorized to update while keeping reporting accessible for leadership. Built with indexed relational databases to stay stable during high-traffic admission and result days.',
+        'Admissions workflows, fee ledgers, notice boards, and student/faculty portals engineered for admission and result spikes.',
       accent: 'slate',
       image: 'assets/images/industries/eductaionInstitutes.png',
       imageAlt: 'Modern institute classroom with digital analytics display',
@@ -382,7 +406,7 @@ export class WebsiteDevelopmentComponent {
     {
       title: 'Client & Partner Hubs',
       summary:
-        'Authenticated B2B workspaces where clients track project milestones, download GST invoices, approve deliverables, and raise support requests in one place. Clean ASP.NET Core REST API contracts and encrypted sessions keep sensitive files, pricing agreements, and comment histories completely isolated per organization. Automated email and WhatsApp notifications keep stakeholders aligned without endless follow-up calls. Everything deploys under your direct billing with full Git repository ownership for long-term control.',
+        'Organization-scoped portals for milestone approvals, invoice downloads, support tickets, and automated status alerts.',
       accent: 'surface',
       image: 'assets/images/industries/clientPartner.jpg',
       imageAlt: 'Client and partner collaboration workspace',
@@ -391,7 +415,7 @@ export class WebsiteDevelopmentComponent {
     {
       title: 'Logistics & Supply Chain',
       summary:
-        'End-to-end shipment tracking portals, dispatch queues, and warehouse inventory views built for daily operations. Role-based access keeps fleet coordinators, warehouse staff, and billing teams strictly separated while carrier webhooks sync live delivery statuses automatically. Clean SQL indexing ensures search, filters, and dispatch reports stay fast even as consignment volumes grow. Everything runs cleanly on desktop and mobile browsers without spreadsheet handoffs.',
+        'Dispatch queues, warehouse stock views, carrier webhook tracking, and indexed shipment reports for daily operations.',
       accent: 'emerald',
       image: 'assets/images/industries/logisticsSupplyChain.jpg',
       imageAlt: 'Logistics warehouse and supply chain operations',
@@ -400,7 +424,7 @@ export class WebsiteDevelopmentComponent {
     {
       title: 'Real Estate & Property',
       summary:
-        'Structured property listing portals, lead routing pipelines, site-visit scheduling, and tenant or owner ledger dashboards under one roof. Automated email and WhatsApp alerts keep buyers, brokers, and sales teams aligned from first inquiry to closing paperwork. Role-gated back-office views protect pricing sheets, agreements, and payment histories per branch or project. Built with lazy-loaded Angular routes so high-resolution catalogs load quickly on mobile networks.',
+        'Project listings, lead routing pipelines, site-visit scheduling, and buyer/tenant payment ledgers in one workspace.',
       accent: 'slate',
       image: 'assets/images/industries/realEstateProperty.jpg',
       imageAlt: 'Modern commercial and residential real estate architecture',
@@ -532,10 +556,15 @@ export class WebsiteDevelopmentComponent {
 
   submitInquiry(): void {
     this.submitted.set(true);
-    if (this.inquiryForm.invalid) return;
+    if (this.inquiryForm.invalid) {
+      this.inquiryForm.markAllAsTouched();
+      return;
+    }
 
     console.info('Website Development inquiry:', this.inquiryForm.getRawValue());
-    this.statusMessage.set('Thank you. Your project inquiry has been captured. Connect submitInquiry() to your API endpoint to receive submissions.');
+    this.statusMessage.set(
+      'Thank you. Your project inquiry has been captured. Connect submitInquiry() to your API endpoint to receive submissions.'
+    );
     this.inquiryForm.reset({ scopeType: '', consent: false });
     this.submitted.set(false);
   }
