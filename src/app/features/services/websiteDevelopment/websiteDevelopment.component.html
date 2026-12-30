@@ -174,36 +174,116 @@
     </section>
 
     <!-- Selected Builds -->
-    <section class="qvx-section qvx-work-section" aria-labelledby="work-heading">
-      <div class="qvx-editorial-heading">
-        <p class="qvx-eyebrow">SELECTED WORK</p>
-        <h2 id="work-heading" class="qvx-h2">Selected Builds</h2>
+    <section class="qvx-section qvx-work-section" id="selected-builds" aria-labelledby="work-heading">
+      <div class="qvx-work-top">
+        <div>
+          <p class="qvx-eyebrow">OUR WORK</p>
+          <h2 id="work-heading" class="qvx-h2">Selected Builds</h2>
+          <p class="qvx-work-subtitle">
+            Representative SaaS, commerce, and operational builds engineered with clear data boundaries,
+            role-aware access, and maintainable release pipelines.
+          </p>
+        </div>
+        <div class="qvx-work-tag" aria-hidden="true">
+          <span>WEBSITE DEVELOPMENT</span>
+          <i class="qvx-work-rule"></i>
+        </div>
       </div>
-      <div class="qvx-case-grid">
-        <article class="qvx-case-card">
-          <h3>Integro</h3>
-          <dl>
-            <div><dt>Problem</dt><dd>Fragmented task boards and slow browser-only coordination across teams.</dd></div>
-            <div><dt>Architecture</dt><dd>Angular PWA with service-worker caching, auth guards, and desktop packaging.</dd></div>
-            <div><dt>Outcome</dt><dd>Installable web and desktop task workspace with resilient state persistence.</dd></div>
-          </dl>
+
+      <div class="qvx-showcase-grid">
+        <!-- 01 Integro (Primary Feature) -->
+        <article class="qvx-showcase-primary">
+          <div class="qvx-showcase-media qvx-showcase-media--primary">
+            <img
+              src="assets/images/builds/integroShowcase.png"
+              alt="Integro integrated task and productivity dashboard on laptop"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="qvx-showcase-primary-meta">
+            <div class="qvx-showcase-lead">
+              <div class="qvx-showcase-title-row">
+                <span class="qvx-showcase-num">01</span>
+                <h3>Integro</h3>
+              </div>
+              <p class="qvx-showcase-role">Integrated Task &amp; Productivity Management System</p>
+              <p class="qvx-showcase-desc">
+                Integro is a cloud-based SaaS productivity platform built to bring task management,
+                project planning, and team collaboration into a single workspace. Teams can onboard
+                through online registration, secure login, password recovery, and role-based access
+                controls, then manage daily work across web and desktop without bouncing between
+                scattered trackers. It pairs straightforward productivity reporting with built-in AI
+                assistance for faster prioritization and deadline alignment. Backed by PostgreSQL and
+                structured for multi-team scalability, it keeps records organized and accessible as
+                organizations grow.
+              </p>
+            </div>
+
+            <div class="qvx-showcase-tech">
+              <span class="qvx-showcase-tech-label">TECHNOLOGIES</span>
+              <p class="qvx-showcase-tech-value">Angular · ASP.NET Core · PostgreSQL</p>
+            </div>
+          </div>
         </article>
-        <article class="qvx-case-card">
-          <h3>ShopNow</h3>
-          <dl>
-            <div><dt>Problem</dt><dd>Catalog browsing and cart transitions losing speed on mid-range mobile devices.</dd></div>
-            <div><dt>Architecture</dt><dd>Modular storefront with lazy-loaded views, cart state, and lean media delivery.</dd></div>
-            <div><dt>Outcome</dt><dd>Predictable catalog navigation and checkout flow across viewports.</dd></div>
-          </dl>
-        </article>
-        <article class="qvx-case-card">
-          <h3>Pharmacy ERP / POS</h3>
-          <dl>
-            <div><dt>Problem</dt><dd>Counter billing, expiry tracking, and license checks handled across disconnected sheets.</dd></div>
-            <div><dt>Architecture</dt><dd>Angular + ASP.NET Core Web API + SQL Server with batch-wise stock and tier gating.</dd></div>
-            <div><dt>Outcome</dt><dd>Auditable counter billing, expiry alerts, and server-verified licensing.</dd></div>
-          </dl>
-        </article>
+
+        <!-- 02 & 03 Secondary Builds -->
+        <div class="qvx-showcase-stack">
+          <article class="qvx-showcase-item">
+            <div class="qvx-showcase-media qvx-showcase-media--side">
+              <img
+                src="https://images.pexels.com/photos/3944405/pexels-photo-3944405.jpeg?auto=compress&cs=tinysrgb&w=900"
+                alt="ShopNow e-commerce storefront preview"
+                loading="lazy"
+              />
+            </div>
+
+            <div class="qvx-showcase-body">
+              <div class="qvx-showcase-title-row">
+                <span class="qvx-showcase-num">02</span>
+                <h3>ShopNow</h3>
+              </div>
+              <p class="qvx-showcase-role">E-Commerce Web Application</p>
+              <p class="qvx-showcase-desc">
+                A responsive storefront and admin workflow built for catalog browsing, variant selection,
+                cart state persistence, and order tracking. Structured for fast page transitions,
+                protected back-office access, and clean handoff into custom checkout APIs.
+              </p>
+              <div class="qvx-showcase-tech">
+                <span class="qvx-showcase-tech-label">TECHNOLOGIES</span>
+                <p class="qvx-showcase-tech-value">Angular · TypeScript · ASP.NET Core</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="qvx-showcase-item">
+            <div class="qvx-showcase-media qvx-showcase-media--side">
+              <img
+                src="https://images.pexels.com/photos/5910953/pexels-photo-5910953.jpeg?auto=compress&cs=tinysrgb&w=900"
+                alt="Pharmacy ERP and POS billing screen"
+                loading="lazy"
+              />
+            </div>
+
+            <div class="qvx-showcase-body">
+              <div class="qvx-showcase-title-row">
+                <span class="qvx-showcase-num">03</span>
+                <h3>Pharmacy ERP / POS</h3>
+              </div>
+              <p class="qvx-showcase-role">Pharmacy Management System</p>
+              <p class="qvx-showcase-desc">
+                An operational billing and inventory platform designed for retail medical stores,
+                covering counter POS, batch-wise stock, expiry alerts, supplier records, and
+                server-side plan/license gating. Built to keep daily compliance and reporting
+                predictable across shifts.
+              </p>
+              <div class="qvx-showcase-tech">
+                <span class="qvx-showcase-tech-label">TECHNOLOGIES</span>
+                <p class="qvx-showcase-tech-value">Angular · ASP.NET Core · SQL Server</p>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 

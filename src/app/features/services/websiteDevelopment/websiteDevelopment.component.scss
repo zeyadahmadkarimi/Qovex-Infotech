@@ -525,29 +525,193 @@
 }
 
 /* ==========================================
-   4. SELECTED BUILDS / CASE STUDIES
+   4. SELECTED BUILDS (EDITORIAL SPLIT SHOWCASE)
 ========================================== */
-.qvx-work-section { padding-top: 38px; padding-bottom: 42px; scroll-margin-top: calc(var(--nav-h) + 24px); }
-
-.qvx-case-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--line);
-  border-left: 1px solid var(--line);
+.qvx-work-section {
+  padding-top: 40px;
+  padding-bottom: 46px;
+  scroll-margin-top: calc(var(--nav-h) + 24px);
 }
 
-.qvx-case-card {
-  min-width: 0;
-  padding: 22px 20px;
-  border-right: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  background: #fff;
+.qvx-work-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 26px;
 
-  h3 { margin: 0 0 20px; color: var(--green); font-size: 18px; font-weight: 700; }
-  dl { display: grid; gap: 15px; margin: 0; }
-  dl > div { padding-top: 11px; border-top: 1px solid var(--line); }
-  dt { margin-bottom: 5px; color: var(--ink); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .6px; }
-  dd { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+  .qvx-eyebrow {
+    margin-bottom: 8px;
+  }
+
+  .qvx-h2 {
+    font-size: clamp(28px, 2.8vw, 38px);
+    padding-bottom: 10px;
+  }
+}
+
+.qvx-work-subtitle {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.qvx-work-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 4px;
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  .qvx-work-rule {
+    display: inline-block;
+    width: 24px;
+    height: 3px;
+    background: var(--green);
+  }
+}
+
+.qvx-showcase-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.qvx-showcase-primary {
+  min-width: 0;
+  padding-right: 24px;
+  border-right: 1px solid var(--line);
+}
+
+.qvx-showcase-media {
+  overflow: hidden;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 35% 50%;
+    color: var(--muted);
+    font-size: 12px;
+  }
+}
+
+.qvx-showcase-media--primary {
+  height: 240px;
+  max-height: 240px;
+  margin-bottom: 20px;
+}
+
+.qvx-showcase-media--side {
+  flex: 0 0 215px;
+  height: 135px;
+  max-height: 135px;
+}
+
+.qvx-showcase-primary-meta {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(170px, .75fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.qvx-showcase-stack {
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+}
+
+.qvx-showcase-item {
+  display: grid;
+  grid-template-columns: 215px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+
+  &:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+}
+
+.qvx-showcase-body {
+  min-width: 0;
+}
+
+.qvx-showcase-title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 5px;
+
+  h3 {
+    margin: 0;
+    color: var(--ink);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -.4px;
+  }
+}
+
+.qvx-showcase-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 3px;
+  background: #e6f4ec;
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.qvx-showcase-role {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.qvx-showcase-desc {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.qvx-showcase-tech-label {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.qvx-showcase-tech-value {
+  margin: 0;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.45;
 }
 
 /* ==========================================
@@ -1514,10 +1678,11 @@
   .qvx-wrap { padding-right: 3.5%; padding-left: 3.5%; }
   .qvx-compare-section { margin-left: -3.5vw; margin-right: -3.5vw; padding-left: 3.5vw; padding-right: 3.5vw; }
   .qvx-matrix { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .qvx-showcase-grid { grid-template-columns: 1fr; gap: 28px; }
+  .qvx-showcase-primary { padding-right: 0; padding-bottom: 24px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .qvx-engagement-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .qvx-process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 35px 22px; }
   .qvx-quality-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .qvx-case-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .qvx-engagement-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (max-width: 850px) {
@@ -1546,6 +1711,30 @@
 }
 
 @media (max-width: 700px) {
+  .qvx-work-top {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .qvx-showcase-primary-meta,
+  .qvx-showcase-item {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .qvx-showcase-media--primary {
+    height: 190px;
+    max-height: 190px;
+  }
+
+  .qvx-showcase-media--side {
+    width: 100%;
+    flex: none;
+    height: 165px;
+    max-height: 165px;
+    aspect-ratio: 16 / 10;
+  }
+
   .qvx-tag-grid { grid-template-columns: 1fr; }
 
   .qvx-industries-header {
@@ -1590,9 +1779,9 @@
   .qvx-compare-section .qvx-compare-featured { border-left: 0; border-top: 1px solid rgba(187, 247, 208, .2); box-shadow: none; }
   .qvx-compare-footer { flex-direction: row; align-items: flex-start; }
 
-  /* 4–5. Selected Builds & Engagement Models */
-  .qvx-case-grid, .qvx-engagement-grid { grid-template-columns: 1fr; }
-  .qvx-case-card, .qvx-engagement-card { padding: 18px 16px; }
+  /* 5. Engagement Models */
+  .qvx-engagement-grid { grid-template-columns: 1fr; }
+  .qvx-engagement-card { padding: 18px 16px; }
 
   /* 6. Process */
   .qvx-process-section { padding: 32px 0; }
