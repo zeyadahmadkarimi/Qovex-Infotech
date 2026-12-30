@@ -1,7 +1,7 @@
 <section class="qvx-wd" aria-labelledby="wd-title">
 
   <!-- Full-bleed Hero (Exact Minimal Dark Navy + Subtle Diagonal Lines) -->
-  <header class="qvx-hero" aria-labelledby="wd-title">
+  <header class="qvx-hero qvx-fluid-hero" aria-labelledby="wd-title">
     <div class="qvx-hero-lines" aria-hidden="true"></div>
 
     <div class="qvx-hero-inner">
@@ -29,7 +29,10 @@
   <div class="qvx-wrap">
 
     <!-- What We Build -->
-    <section class="qvx-section qvx-build-section"
+    <section
+      #revealEl
+      data-flyout="true"
+      class="qvx-section qvx-build-section qvx-reveal qvx-reveal--up"
       aria-labelledby="tracks-heading">
 
       <div class="qvx-section-heading">
@@ -98,7 +101,10 @@
     </section>
 
     <!-- Templates vs. Custom Engineering (Emerald Card-Free Folder-Tab Frame) -->
-    <section class="qvx-section qvx-compare-section" aria-labelledby="compare-heading">
+    <section
+      #revealEl
+      class="qvx-section qvx-compare-section qvx-reveal qvx-reveal--curtain"
+      aria-labelledby="compare-heading">
       <div class="qvx-editorial-heading">
         <h2 id="compare-heading" class="qvx-h2">Templates vs. Custom Engineering</h2>
         <p class="qvx-section-intro">
@@ -125,7 +131,7 @@
       </div>
 
       <div
-        class="qvx-compare-grid"
+        class="qvx-compare-grid qvx-rtl-enter"
         role="tabpanel"
         [attr.id]="'qvx-cmp-panel-' + activeComparisonIndex()"
         [attr.aria-labelledby]="'qvx-cmp-tab-' + activeComparisonIndex()">
@@ -174,7 +180,11 @@
     </section>
 
     <!-- Our Recent Work -->
-    <section class="qvx-section qvx-work-section" id="selected-builds" aria-labelledby="work-heading">
+    <section
+      #revealEl
+      class="qvx-section qvx-work-section qvx-reveal qvx-reveal--zoom"
+      id="selected-builds"
+      aria-labelledby="work-heading">
       <div class="qvx-work-top">
         <div>
           <h2 id="work-heading" class="qvx-h2">Our Recent Work</h2>
@@ -279,7 +289,10 @@
     </section>
 
     <!-- Engagement Models -->
-    <section class="qvx-section qvx-engagement-section" aria-labelledby="engagement-heading">
+    <section
+      #revealEl
+      class="qvx-section qvx-engagement-section qvx-reveal qvx-reveal--ltr"
+      aria-labelledby="engagement-heading">
       <div class="qvx-editorial-heading">
         <p class="qvx-eyebrow">WAYS TO WORK TOGETHER</p>
         <h2 id="engagement-heading" class="qvx-h2">Engagement Models</h2>
@@ -293,7 +306,9 @@
     </section>
 
     <!-- Software Development Process -->
-    <section class="qvx-section qvx-process-section"
+    <section
+      #revealEl
+      class="qvx-section qvx-process-section qvx-reveal qvx-reveal--diag"
       id="development-process"
       aria-labelledby="process-heading">
 
@@ -412,7 +427,10 @@
     </section>
 
     <!-- Connected Workflows and APIs -->
-    <section class="qvx-section qvx-integrations-section" aria-labelledby="integrations-heading">
+    <section
+      #revealEl
+      class="qvx-section qvx-integrations-section qvx-reveal qvx-reveal--rtl"
+      aria-labelledby="integrations-heading">
       <div class="qvx-editorial-heading">
         <p class="qvx-eyebrow">CONNECTED SYSTEMS</p>
         <h2 id="integrations-heading" class="qvx-h2">Connected Workflows &amp; Third-Party APIs</h2>
@@ -438,7 +456,10 @@
     </section>
 
     <!-- Industries We Serve (Split Ledger Header + Static Image Hover Scrim) -->
-    <section class="qvx-section qvx-industries-section" aria-labelledby="industries-heading">
+    <section
+      #revealEl
+      class="qvx-section qvx-industries-section qvx-reveal qvx-reveal--up"
+      aria-labelledby="industries-heading">
       <div class="qvx-industries-header">
         <h2 id="industries-heading" class="qvx-h2">Industries We Serve</h2>
         <p class="qvx-industries-note">
@@ -511,7 +532,10 @@
     </section>
 
     <!-- Web Quality Standards: Performance, Security & SEO -->
-    <section class="qvx-section qvx-standards-section" aria-labelledby="standards-heading">
+    <section
+      #revealEl
+      class="qvx-section qvx-standards-section qvx-reveal qvx-reveal--zoom"
+      aria-labelledby="standards-heading">
       <div class="qvx-editorial-heading qvx-standards-heading">
         <h2 id="standards-heading" class="qvx-standards-title">
           Web Quality Standards: Performance, Security &amp; SEO
@@ -583,7 +607,10 @@
     </section>
 
     <!-- Platform Migration and Modernization -->
-    <section class="qvx-section qvx-migration-section" aria-labelledby="migration-heading">
+    <section
+      #revealEl
+      class="qvx-section qvx-migration-section qvx-reveal qvx-reveal--ltr"
+      aria-labelledby="migration-heading">
       <div class="qvx-editorial-split">
         <div>
           <p class="qvx-eyebrow">MODERNIZATION</p>
@@ -601,7 +628,10 @@
     </section>
 
     <!-- Why Choose Qovex -->
-    <section class="qvx-section qvx-why-section" aria-labelledby="why-heading">
+    <section
+      #revealEl
+      class="qvx-section qvx-why-section qvx-reveal qvx-reveal--rtl"
+      aria-labelledby="why-heading">
       <div class="qvx-editorial-heading">
         <p class="qvx-eyebrow">WORKING WITH QOVEX</p>
         <h2 id="why-heading" class="qvx-h2">Why Qovex Infotech</h2>
@@ -621,7 +651,9 @@
     </section>
 
     <!-- Technology Introduction -->
-    <section class="qvx-section qvx-stack-intro"
+    <section
+      #revealEl
+      class="qvx-section qvx-stack-intro qvx-reveal qvx-reveal--up"
       aria-labelledby="stack-heading">
 
       <div class="qvx-section-heading">
@@ -635,7 +667,9 @@
     </section>
 
     <!-- Technologies -->
-    <section class="qvx-section qvx-technologies"
+    <section
+      #revealEl
+      class="qvx-section qvx-technologies qvx-reveal qvx-reveal--curtain"
       id="stack-details"
       aria-labelledby="stack-details-heading">
 
@@ -667,7 +701,9 @@
     </section>
 
     <!-- FAQ -->
-    <section class="qvx-section"
+    <section
+      #revealEl
+      class="qvx-section qvx-reveal qvx-reveal--diag"
       id="faqs"
       aria-labelledby="faq-heading">
 
@@ -720,7 +756,8 @@
 
     <!-- Enterprise Contact Section -->
     <section
-      class="qvx-inquiry"
+      #revealEl
+      class="qvx-inquiry qvx-reveal qvx-reveal--zoom"
       id="inquiry"
       aria-labelledby="inq-heading">
 

@@ -1,4 +1,13 @@
-﻿import { Component, ElementRef, QueryList, ViewChild, ViewChildren, signal } from '@angular/core';
+﻿import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  OnDestroy,
+  QueryList,
+  ViewChild,
+  ViewChildren,
+  signal,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -72,12 +81,17 @@ interface FaqItem {
   templateUrl: './websiteDevelopment.component.html',
   styleUrl: './websiteDevelopment.component.scss',
 })
-export class WebsiteDevelopmentComponent {
+export class WebsiteDevelopmentComponent implements AfterViewInit, OnDestroy {
   @ViewChildren('cmpTabBtn')
   private comparisonTabButtons?: QueryList<ElementRef<HTMLButtonElement>>;
 
   @ViewChild('industriesTrack')
   private industriesTrack?: ElementRef<HTMLDivElement>;
+
+  @ViewChildren('revealEl', { read: ElementRef })
+  private revealElements?: QueryList<ElementRef<HTMLElement>>;
+
+  private revealObserver?: IntersectionObserver;
 
   readonly heroConfig: HeroConfig = {
     breadcrumbs: [
@@ -509,6 +523,14 @@ export class WebsiteDevelopmentComponent {
     });
   }
 
+  ngAfterViewInit(): void {
+    this.initRevealObserver();
+  }
+
+  ngOnDestroy(): void {
+    this.revealObserver?.disconnect();
+  }
+
   get activeComparisonTab(): ComparisonTabItem {
     return this.comparisonTabs[this.activeComparisonIndex()];
   }
@@ -567,6 +589,30 @@ export class WebsiteDevelopmentComponent {
     );
     this.inquiryForm.reset({ scopeType: '', consent: false });
     this.submitted.set(false);
+  }
+
+  private initRevealObserver(): void {
+    if (typeof IntersectionObserver === 'undefined') {
+      this.revealElements?.forEach((ref) => ref.nativeElement.classList.add('is-visible'));
+      return;
+    }
+
+    this.revealObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const el = entry.target as HTMLElement;
+          if (entry.isIntersecting) {
+            el.classList.remove('is-leaving');
+            el.classList.add('is-visible');
+          } else if (el.dataset['flyout'] === 'true' && entry.boundingClientRect.top < 0) {
+            el.classList.add('is-leaving');
+          }
+        }
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }
+    );
+
+    this.revealElements?.forEach((ref) => this.revealObserver?.observe(ref.nativeElement));
   }
 }
 
