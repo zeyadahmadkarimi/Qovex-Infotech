@@ -1218,38 +1218,26 @@
 }
 
 /* ==========================================
-   12. TECHNOLOGIES WE USE (STICKY STAGE)
+   12. TECHNOLOGIES WE USE (STICKY STAGE, NO BOX)
 ========================================== */
 .qvx-tech-track {
   position: relative;
   min-height: 460svh;
 }
 
-.qvx-tech-stage {
-  position: sticky;
-  top: var(--nav-h, 74px);
-  height: calc(100svh - var(--nav-h, 74px));
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  padding: 24px;
-  box-sizing: border-box;
-  background: radial-gradient(ellipse at center, #ffffff 58%, #f5f8f6 100%);
-  border-radius: 18px;
-  border: 1px solid var(--line);
-}
-
 .qvx-tech-center {
-  position: relative;
+  position: sticky;
+  top: calc(50% - 85px);
   z-index: 2;
   max-width: 600px;
+  margin: 0 auto;
   padding: 0 18px;
   text-align: center;
   pointer-events: none;
 }
 
 .qvx-tech-title {
-  margin: 10px 0 12px;
+  margin: 0 0 12px;
   font-size: clamp(32px, 4vw, 56px);
   line-height: 1.06;
   letter-spacing: -1.6px;
@@ -1268,8 +1256,9 @@
 }
 
 .qvx-tech-orbit {
-  position: absolute;
-  inset: 0;
+  position: sticky;
+  top: var(--nav-h, 74px);
+  height: calc(100svh - var(--nav-h, 74px));
   pointer-events: none;
 }
 
@@ -1746,17 +1735,18 @@
 
 @media (max-width: 900px) {
   .qvx-tech-track { min-height: auto; }
-  .qvx-tech-stage {
+  .qvx-tech-center {
     position: static;
-    height: auto;
-    overflow: visible;
-    padding: 16px;
+    top: auto;
+    padding: 0 0 12px;
   }
   .qvx-tech-orbit {
     position: static;
+    height: auto;
     display: grid;
     gap: 14px;
     margin-top: 20px;
+    pointer-events: auto;
   }
   .qvx-tech-card,
   .qvx-tech-card--left,
