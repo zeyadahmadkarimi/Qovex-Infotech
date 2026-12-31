@@ -19,7 +19,7 @@
 
 .qvx-wd {
   width: 100%;
-  overflow-x: clip;
+  overflow-x: visible;
 }
 
 .qvx-wrap {
@@ -1218,94 +1218,120 @@
 }
 
 /* ==========================================
-   12–13. TECH STACK & TECHNOLOGIES WE USE
+   12. TECHNOLOGIES WE USE (STICKY STAGE)
 ========================================== */
-.qvx-stack-intro {
-  display: grid;
-  grid-template-columns: .65fr 1.35fr;
-  gap: 25px;
-  align-items: center;
-
-  .qvx-section-heading { margin: 0; }
+.qvx-tech-track {
+  position: relative;
+  min-height: 460svh;
 }
 
-.qvx-stack-intro-content { padding-left: 0; }
+.qvx-tech-stage {
+  position: sticky;
+  top: var(--nav-h, 74px);
+  height: calc(100svh - var(--nav-h, 74px));
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 24px;
+  box-sizing: border-box;
+  background: radial-gradient(ellipse at center, #ffffff 58%, #f5f8f6 100%);
+  border-radius: 18px;
+  border: 1px solid var(--line);
+}
 
-.qvx-stack-copy {
-  max-width: 900px;
-  margin: 0;
+.qvx-tech-center {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+  padding: 0 18px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.qvx-tech-title {
+  margin: 10px 0 12px;
+  font-size: clamp(32px, 4vw, 56px);
+  line-height: 1.06;
+  letter-spacing: -1.6px;
+  font-weight: 700;
+  color: var(--ink);
+
+  span { color: var(--green); }
+}
+
+.qvx-tech-subtitle {
+  margin: 0 auto;
+  max-width: 44ch;
   color: var(--muted);
-  font-size: 14px;
-  line-height: 1.75;
+  font-size: 14.5px;
+  line-height: 1.65;
 }
 
-.qvx-stack-guides { border-top: 1px solid var(--line); }
-
-.qvx-stack-block {
-  display: grid;
-  grid-template-columns: .7fr 1.3fr;
-  gap: 28px;
-  align-items: center;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--line);
-
-  &:last-child { border-bottom: 0; }
+.qvx-tech-orbit {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
 }
 
-.qvx-stack-heading {
+.qvx-tech-card {
+  position: absolute;
+  top: 50%;
+  width: min(330px, 30vw);
+  margin-top: -120px;
+  padding: 20px 22px;
+  box-sizing: border-box;
+  background: #fff;
+  border: 1px solid #c9d8d0;
+  box-shadow: 0 14px 36px rgba(11, 79, 43, 0.08);
+  transition: transform 0.24s var(--ease-fluid), opacity 0.24s ease;
+  will-change: transform, opacity;
+}
+
+.qvx-tech-card--left {
+  left: 3.5%;
+  clip-path: polygon(0 0, 92% 0, 100% 14%, 100% 100%, 6% 100%, 0 86%);
+}
+
+.qvx-tech-card--right {
+  right: 3.5%;
+  clip-path: polygon(8% 0, 100% 0, 100% 86%, 94% 100%, 0 100%, 0 14%);
+}
+
+.qvx-tech-card-head {
   display: flex;
   align-items: center;
-  gap: 13px;
-
-  i { font-size: 22px; }
+  gap: 10px;
+  margin-bottom: 10px;
 
   h3 {
     margin: 0;
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 700;
-  }
-}
-
-.qvx-stack-content {
-  display: grid;
-  grid-template-columns: minmax(180px, .9fr) 1.1fr;
-  gap: 22px;
-  align-items: center;
-}
-
-.qvx-stack-desc {
-  margin: 0;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.55;
-}
-
-.qvx-stack-points {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 5px 18px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-
-  li {
-    position: relative;
-    padding-left: 12px;
     color: var(--ink);
-    font-size: 11px;
-    line-height: 1.5;
-
-    &::before {
-      position: absolute;
-      top: 6px;
-      left: 0;
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--green);
-      content: '';
-    }
   }
+}
+
+.qvx-tech-logo {
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  color: var(--green);
+}
+
+.qvx-tech-card-desc {
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.qvx-tech-card-points {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--ink);
 }
 
 /* ==========================================
@@ -1659,7 +1685,7 @@
 .qvx-bottom-cta-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; flex-shrink: 0; }
 
 /* ==========================================
-   16. PURE CSS FLUID MOTION (NO TS OBSERVER)
+   16. FLUID MOTION + REDUCED MOTION
 ========================================== */
 .qvx-fluid-hero .qvx-hero-content {
   animation: qvxHeroSettle 0.7s var(--ease-snap) both;
@@ -1691,98 +1717,12 @@
   }
 }
 
-@supports (animation-timeline: view()) {
-  .qvx-build-section,
-  .qvx-compare-section,
-  .qvx-work-section,
-  .qvx-engagement-section,
-  .qvx-process-section,
-  .qvx-integrations-section,
-  .qvx-industries-section,
-  .qvx-standards-section,
-  .qvx-migration-section,
-  .qvx-why-section,
-  .qvx-stack-intro,
-  .qvx-technologies,
-  .qvx-inquiry {
-    animation-fill-mode: both;
-    animation-timing-function: var(--ease-fluid);
-    animation-timeline: view();
-    animation-range: entry 0% cover 28%;
-  }
-
-  .qvx-build-section,
-  .qvx-industries-section,
-  .qvx-stack-intro {
-    animation-name: qvxViewUp;
-  }
-
-  .qvx-compare-section,
-  .qvx-process-section,
-  .qvx-inquiry {
-    animation-name: qvxViewZoom;
-  }
-
-  .qvx-work-section,
-  .qvx-integrations-section,
-  .qvx-why-section {
-    animation-name: qvxViewRtl;
-  }
-
-  .qvx-engagement-section,
-  .qvx-migration-section,
-  .qvx-technologies {
-    animation-name: qvxViewLtr;
-  }
-
-  .qvx-standards-section {
-    animation-name: qvxViewDiag;
-  }
-}
-
-@keyframes qvxViewUp {
-  from { opacity: 0.25; transform: translate3d(0, 24px, 0); }
-  to   { opacity: 1;    transform: translate3d(0, 0, 0); }
-}
-
-@keyframes qvxViewZoom {
-  from { opacity: 0.35; transform: scale(0.975); }
-  to   { opacity: 1;    transform: scale(1); }
-}
-
-@keyframes qvxViewRtl {
-  from { opacity: 0.25; transform: translate3d(32px, 0, 0); }
-  to   { opacity: 1;    transform: translate3d(0, 0, 0); }
-}
-
-@keyframes qvxViewLtr {
-  from { opacity: 0.25; transform: translate3d(-32px, 0, 0); }
-  to   { opacity: 1;    transform: translate3d(0, 0, 0); }
-}
-
-@keyframes qvxViewDiag {
-  from { opacity: 0.25; transform: translate3d(-16px, 20px, 0); }
-  to   { opacity: 1;    transform: translate3d(0, 0, 0); }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .qvx-fluid-hero .qvx-hero-content,
   .qvx-rtl-enter,
-  .qvx-build-section,
-  .qvx-compare-section,
-  .qvx-work-section,
-  .qvx-engagement-section,
-  .qvx-process-section,
-  .qvx-integrations-section,
-  .qvx-industries-section,
-  .qvx-standards-section,
-  .qvx-migration-section,
-  .qvx-why-section,
-  .qvx-stack-intro,
-  .qvx-technologies,
-  .qvx-inquiry {
+  .qvx-tech-card {
     animation: none !important;
-    animation-timeline: auto !important;
+    transition: none !important;
     opacity: 1 !important;
     transform: none !important;
   }
@@ -1804,9 +1744,35 @@
   .qvx-quality-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+@media (max-width: 900px) {
+  .qvx-tech-track { min-height: auto; }
+  .qvx-tech-stage {
+    position: static;
+    height: auto;
+    overflow: visible;
+    padding: 16px;
+  }
+  .qvx-tech-orbit {
+    position: static;
+    display: grid;
+    gap: 14px;
+    margin-top: 20px;
+  }
+  .qvx-tech-card,
+  .qvx-tech-card--left,
+  .qvx-tech-card--right {
+    position: static;
+    width: 100%;
+    margin-top: 0;
+    clip-path: none;
+    border-radius: 12px;
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto;
+  }
+}
+
 @media (max-width: 850px) {
-  .qvx-stack-intro, .qvx-stack-block { grid-template-columns: 1fr; gap: 12px; }
-  .qvx-stack-content { grid-template-columns: 1fr; gap: 10px; }
   .qvx-matrix { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .qvx-faq-layout { grid-template-columns: 1fr; gap: 24px; }
   .qvx-faq-intro { position: static; }
@@ -1924,9 +1890,6 @@
       border-right: 0;
     }
   }
-
-  /* 12–13. Tech Stack */
-  .qvx-stack-points { grid-template-columns: 1fr; }
 
   /* 15. Contact / Form */
   .qvx-form-grid { grid-template-columns: 1fr; }

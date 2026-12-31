@@ -191,6 +191,7 @@
               src="assets/images/builds/integroShowcase.png"
               alt="Integro integrated task and productivity dashboard on laptop"
               loading="lazy"
+              decoding="async"
             />
           </div>
 
@@ -227,6 +228,7 @@
                 src="https://images.pexels.com/photos/3944405/pexels-photo-3944405.jpeg?auto=compress&cs=tinysrgb&w=900"
                 alt="ShopNow e-commerce storefront preview"
                 loading="lazy"
+                decoding="async"
               />
             </div>
 
@@ -253,6 +255,7 @@
                 src="https://images.pexels.com/photos/5910953/pexels-photo-5910953.jpeg?auto=compress&cs=tinysrgb&w=900"
                 alt="Pharmacy ERP and POS billing screen"
                 loading="lazy"
+                decoding="async"
               />
             </div>
 
@@ -462,6 +465,7 @@
             [alt]="item.imageAlt"
             [style.objectPosition]="item.objectPosition || '50% 50%'"
             loading="lazy"
+            decoding="async"
           />
 
           <div class="qvx-industry-scrim" aria-hidden="true"></div>
@@ -617,46 +621,71 @@
       </ol>
     </section>
 
-    <!-- Technology Introduction -->
-    <section class="qvx-section qvx-stack-intro" aria-labelledby="stack-heading">
-
-      <div class="qvx-section-heading">
-        <span class="qvx-section-number">01</span>
-        <h2 id="stack-heading" class="qvx-h2">Tech Stack</h2>
-      </div>
-
-      <div class="qvx-stack-intro-content">
-        <p class="qvx-stack-copy">{{ techStackParagraph }}</p>
-      </div>
-    </section>
-
-    <!-- Technologies -->
+    <!-- Technologies (Sticky Center Stage + Left/Right Shaped Cards + Original Brand Logos) -->
     <section class="qvx-section qvx-technologies" id="stack-details" aria-labelledby="stack-details-heading">
+      <div #techTrack class="qvx-tech-track">
+        <div class="qvx-tech-stage">
 
-      <div class="qvx-section-heading">
-        <span class="qvx-section-number">02</span>
-        <h2 id="stack-details-heading" class="qvx-h2">
-          Technologies We Use
-        </h2>
-      </div>
-
-      <div class="qvx-stack-guides">
-        <article class="qvx-stack-block"
-          *ngFor="let item of stackGuides">
-
-          <div class="qvx-stack-heading">
-            <i class="bi {{ item.icon }} qvx-ico"></i>
-            <h3>{{ item.title }}</h3>
+          <div class="qvx-tech-center">
+            <h2 id="stack-details-heading" class="qvx-tech-title">
+              Technologies <span>We Use</span>
+            </h2>
+            <p class="qvx-tech-subtitle">
+              {{ techStackParagraph }}
+            </p>
           </div>
 
-          <div class="qvx-stack-content">
-            <p class="qvx-stack-desc">{{ item.description }}</p>
+          <div class="qvx-tech-orbit" aria-live="polite">
+            <article
+              *ngFor="let item of stackGuides; let i = index"
+              class="qvx-tech-card"
+              [class.qvx-tech-card--left]="i % 2 === 0"
+              [class.qvx-tech-card--right]="i % 2 === 1"
+              [ngStyle]="getTechCardStyle(i)">
 
-            <ul class="qvx-stack-points">
-              <li *ngFor="let pt of item.points">{{ pt }}</li>
-            </ul>
+              <div class="qvx-tech-card-head">
+                <ng-container [ngSwitch]="item.title">
+                  <img *ngSwitchCase="'HTML'" class="qvx-tech-logo" src="https://cdn.simpleicons.org/html5/E34F26" alt="HTML5 logo" loading="lazy" decoding="async" />
+                  <img *ngSwitchCase="'CSS'" class="qvx-tech-logo" src="https://cdn.simpleicons.org/css/1572B6" alt="CSS3 logo" loading="lazy" decoding="async" />
+                  <img *ngSwitchCase="'JS'" class="qvx-tech-logo" src="https://cdn.simpleicons.org/javascript/F7DF1E" alt="JavaScript logo" loading="lazy" decoding="async" />
+                  <img *ngSwitchCase="'TS'" class="qvx-tech-logo" src="https://cdn.simpleicons.org/typescript/3178C6" alt="TypeScript logo" loading="lazy" decoding="async" />
+                  <img *ngSwitchCase="'Bootstrap'" class="qvx-tech-logo" src="https://cdn.simpleicons.org/bootstrap/7952B3" alt="Bootstrap logo" loading="lazy" decoding="async" />
+                  <img *ngSwitchCase="'Tailwind'" class="qvx-tech-logo" src="https://cdn.simpleicons.org/tailwindcss/06B6D4" alt="Tailwind CSS logo" loading="lazy" decoding="async" />
+                  <img *ngSwitchCase="'Angular'" class="qvx-tech-logo" src="https://cdn.simpleicons.org/angular/DD0031" alt="Angular logo" loading="lazy" decoding="async" />
+                  <img *ngSwitchCase="'React'" class="qvx-tech-logo" src="https://cdn.simpleicons.org/react/61DAFB" alt="React logo" loading="lazy" decoding="async" />
+                  <img *ngSwitchCase="'Vue'" class="qvx-tech-logo" src="https://cdn.simpleicons.org/vuedotjs/4FC08D" alt="Vue logo" loading="lazy" decoding="async" />
+                  <img *ngSwitchCase="'ASP.NET Core Web API'" class="qvx-tech-logo" src="https://cdn.simpleicons.org/dotnet/512BD4" alt=".NET logo" loading="lazy" decoding="async" />
+                  <img *ngSwitchCase="'Node.js'" class="qvx-tech-logo" src="https://cdn.simpleicons.org/nodedotjs/5FA04E" alt="Node.js logo" loading="lazy" decoding="async" />
+                  <img *ngSwitchCase="'Python (FastAPI/Django)'" class="qvx-tech-logo" src="https://cdn.simpleicons.org/python/3776AB" alt="Python logo" loading="lazy" decoding="async" />
+                  <img *ngSwitchCase="'Java (Spring Boot)'" class="qvx-tech-logo" src="https://cdn.simpleicons.org/springboot/6DB33F" alt="Spring Boot logo" loading="lazy" decoding="async" />
+                  <img *ngSwitchCase="'Go'" class="qvx-tech-logo" src="https://cdn.simpleicons.org/go/00ADD8" alt="Go logo" loading="lazy" decoding="async" />
+                  <img *ngSwitchCase="'PostgreSQL'" class="qvx-tech-logo" src="https://cdn.simpleicons.org/postgresql/4169E1" alt="PostgreSQL logo" loading="lazy" decoding="async" />
+                  <img *ngSwitchCase="'MySQL'" class="qvx-tech-logo" src="https://cdn.simpleicons.org/mysql/4479A1" alt="MySQL logo" loading="lazy" decoding="async" />
+                  <img *ngSwitchCase="'MongoDB'" class="qvx-tech-logo" src="https://cdn.simpleicons.org/mongodb/47A248" alt="MongoDB logo" loading="lazy" decoding="async" />
+                  <img *ngSwitchCase="'SQL Server'" class="qvx-tech-logo" src="https://cdn.simpleicons.org/microsoftsqlserver/CC2927" alt="SQL Server logo" loading="lazy" decoding="async" />
+                  <img *ngSwitchCase="'Git'" class="qvx-tech-logo" src="https://cdn.simpleicons.org/git/F05032" alt="Git logo" loading="lazy" decoding="async" />
+                  <img *ngSwitchCase="'Docker'" class="qvx-tech-logo" src="https://cdn.simpleicons.org/docker/2496ED" alt="Docker logo" loading="lazy" decoding="async" />
+                  <img *ngSwitchCase="'Kubernetes'" class="qvx-tech-logo" src="https://cdn.simpleicons.org/kubernetes/326CE5" alt="Kubernetes logo" loading="lazy" decoding="async" />
+                  <img *ngSwitchCase="'AWS'" class="qvx-tech-logo" src="https://cdn.simpleicons.org/amazonaws/232F3E" alt="AWS logo" loading="lazy" decoding="async" />
+                  <img *ngSwitchCase="'Azure'" class="qvx-tech-logo" src="https://cdn.simpleicons.org/microsoftazure/0078D4" alt="Azure logo" loading="lazy" decoding="async" />
+                  <img *ngSwitchCase="'Vercel'" class="qvx-tech-logo" src="https://cdn.simpleicons.org/vercel/000000" alt="Vercel logo" loading="lazy" decoding="async" />
+                  <svg *ngSwitchDefault class="qvx-tech-logo" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="4" fill="currentColor" opacity=".15"></rect>
+                    <path d="M8 12h8M12 8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                  </svg>
+                </ng-container>
+                <h3>{{ item.title }}</h3>
+              </div>
+
+              <p class="qvx-tech-card-desc">{{ item.description }}</p>
+
+              <ul class="qvx-tech-card-points">
+                <li *ngFor="let pt of item.points.slice(0, 3)">{{ pt }}</li>
+              </ul>
+            </article>
           </div>
-        </article>
+
+        </div>
       </div>
     </section>
 

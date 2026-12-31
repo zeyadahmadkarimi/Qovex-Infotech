@@ -1,4 +1,14 @@
-﻿import { Component, ElementRef, QueryList, ViewChild, ViewChildren, signal } from '@angular/core';
+﻿import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  HostListener,
+  OnDestroy,
+  QueryList,
+  ViewChild,
+  ViewChildren,
+  signal,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -72,12 +82,15 @@ interface FaqItem {
   templateUrl: './websiteDevelopment.component.html',
   styleUrl: './websiteDevelopment.component.scss',
 })
-export class WebsiteDevelopmentComponent {
+export class WebsiteDevelopmentComponent implements AfterViewInit, OnDestroy {
   @ViewChildren('cmpTabBtn')
   private comparisonTabButtons?: QueryList<ElementRef<HTMLButtonElement>>;
 
   @ViewChild('industriesTrack')
   private industriesTrack?: ElementRef<HTMLDivElement>;
+
+  @ViewChild('techTrack')
+  private techTrack?: ElementRef<HTMLDivElement>;
 
   readonly heroConfig: HeroConfig = {
     breadcrumbs: [
@@ -92,7 +105,7 @@ export class WebsiteDevelopmentComponent {
   };
 
   readonly techStackParagraph =
-    'Our website development stack is structured so every layer—frontend, styling, backend, database, and infrastructure—stays reliable under real-world business operations. On the frontend, we use Angular and TypeScript for strict typing, modular standalone components, reactive forms, and lazy-loaded routes that keep complex portals fast and maintainable. For visual design, responsive grids, and consistent spacing, we pair Bootstrap and Tailwind CSS utilities with scoped SCSS tokens, ensuring crisp alignment across desktop and mobile viewports. Lightweight Bootstrap Icons add clear visual cues without inflating bundle size. On the backend, ASP.NET Core Web API and C# power stateless REST endpoints, role-based access control (RBAC), session expiry, and clean separation of business logic. Data persistence runs on SQL Server, PostgreSQL, or MongoDB where needed, backed by parameterized queries, indexed tables, and smart pagination for steady performance under load. Encrypted authentication flows, activity audit logs, and regular dependency hygiene protect sensitive business and customer records. Finally, domains, cloud hosting, SSL certificates, payment gateways, and Git repositories remain under direct client billing and ownership from day one.';
+    'Built to stay easy to live with. Clear boundaries between UI, APIs, and data, full code handover, and bills straight in your name.';
 
   readonly stackGuides: StackGuide[] = [
     {
@@ -187,6 +200,32 @@ export class WebsiteDevelopmentComponent {
       ],
     },
     {
+      icon: 'bi-atom',
+      title: 'React',
+      description:
+        'React supports component-driven storefronts, interactive dashboards, and micro-frontends with predictable state hooks and concurrent rendering. We pair it with TypeScript, code splitting, and strict data-fetching boundaries so client apps stay responsive.',
+      points: [
+        'Reusable hooks, context boundaries, and memoized views',
+        'Route and component lazy loading for lean bundles',
+        'Accessible forms, modals, and keyboard navigation',
+        'Predictable server-state caching and error states',
+        'Clean handoff to REST or GraphQL backends',
+      ],
+    },
+    {
+      icon: 'bi-braces',
+      title: 'Vue',
+      description:
+        'Vue offers a clear single-file component model and Composition API reactivity for fast portals, admin consoles, and embedded widgets. Scoped styles and typed props keep team onboarding straightforward across medium and large codebases.',
+      points: [
+        'Composition API with typed props and emits',
+        'Single-file templates with scoped styling',
+        'Lazy routes and modular store boundaries',
+        'Predictable form validation and table states',
+        'Smooth integration with existing APIs',
+      ],
+    },
+    {
       icon: 'bi-hdd-network',
       title: 'ASP.NET Core Web API',
       description:
@@ -197,6 +236,58 @@ export class WebsiteDevelopmentComponent {
         'Centralized validation, rate limiting, and error middleware',
         'Async I/O and connection pooling for peak loads',
         'Structured audit logs for sensitive record edits',
+      ],
+    },
+    {
+      icon: 'bi-server',
+      title: 'Node.js',
+      description:
+        'Node.js powers non-blocking API gateways, real-time webhook handlers, BFF layers, and build/automation tooling with a single JavaScript/TypeScript runtime. Structured middleware, schema validation, and graceful shutdowns keep services steady under bursty traffic.',
+      points: [
+        'Async I/O for webhooks, queues, and BFF endpoints',
+        'Request validation, rate limits, and auth middleware',
+        'Structured logging and health-check probes',
+        'Shared TypeScript types across client and server',
+        'Container-ready builds with zero-downtime restarts',
+      ],
+    },
+    {
+      icon: 'bi-terminal',
+      title: 'Python (FastAPI/Django)',
+      description:
+        'Python with FastAPI or Django fits data-heavy backends, admin workflows, automation pipelines, and AI/reporting services. FastAPI brings typed OpenAPI schemas and async speed, while Django provides batteries-included auth, ORM migrations, and ops tooling.',
+      points: [
+        'FastAPI typed endpoints or Django admin/ORM workflows',
+        'Schema validation and versioned migration scripts',
+        'Background workers for exports, emails, and sync jobs',
+        'Role-based permissions and audit trails',
+        'Clean integration with SQL and analytics stores',
+      ],
+    },
+    {
+      icon: 'bi-cup-hot',
+      title: 'Java (Spring Boot)',
+      description:
+        'Java and Spring Boot serve enterprise transaction cores, multi-service APIs, and regulated banking or ERP integrations. Dependency injection, strict security filters, and connection pooling handle long-lived workloads reliably.',
+      points: [
+        'Layered controllers, services, and repository contracts',
+        'Spring Security filters, JWT/OAuth, and RBAC',
+        'Transactional integrity and pooled DB access',
+        'Actuator metrics, health checks, and tracing',
+        'Predictable LTS runtime support for enterprise ops',
+      ],
+    },
+    {
+      icon: 'bi-lightning',
+      title: 'Go',
+      description:
+        'Go compiles to fast, self-contained binaries suited for high-concurrency microservices, ingestion workers, proxies, and CLI tools. Goroutines, explicit error handling, and low memory overhead keep infrastructure costs tight.',
+      points: [
+        'Lightweight concurrency with goroutines and contexts',
+        'Fast cold starts and minimal container footprints',
+        'Explicit error handling and structured telemetry',
+        'Reliable gRPC/REST and webhook processing',
+        'Simple CI/CD artifact builds and rollbacks',
       ],
     },
     {
@@ -213,6 +304,32 @@ export class WebsiteDevelopmentComponent {
       ],
     },
     {
+      icon: 'bi-database-check',
+      title: 'MySQL',
+      description:
+        'MySQL remains a proven relational store for web applications, commerce catalogs, and read-heavy reporting with InnoDB transactions. Proper indexing, read replicas, and parameterized queries keep latency predictable.',
+      points: [
+        'InnoDB transactions, foreign keys, and constraints',
+        'Covering indexes and slow-query tuning',
+        'Read-replica scaling and backup routines',
+        'Parameterized queries against SQL injection',
+        'Broad hosting and managed-DB compatibility',
+      ],
+    },
+    {
+      icon: 'bi-braces-asterisk',
+      title: 'MongoDB',
+      description:
+        'MongoDB fits flexible document workloads, event logs, CMS payloads, and evolving catalogs where schema-less or semi-structured records are common. Compound indexes and aggregation pipelines keep reads fast alongside validation rules.',
+      points: [
+        'Schema validation rules for document consistency',
+        'Compound indexes and aggregation pipelines',
+        'Scoped projection and cursor pagination',
+        'Replica sets and automated snapshot backups',
+        'Clean separation from financial ledger tables',
+      ],
+    },
+    {
       icon: 'bi-server',
       title: 'SQL Server',
       description:
@@ -223,6 +340,84 @@ export class WebsiteDevelopmentComponent {
         'Granular database roles and least-privilege access',
         'Transaction logs and scheduled backup maintenance',
         'Smooth integration with legacy .NET and ERP tools',
+      ],
+    },
+    {
+      icon: 'bi-git',
+      title: 'Git',
+      description:
+        'Git keeps source history, feature branches, code reviews, and release tags traceable from day one. Protected branches and clean commit history make full repository handover straightforward.',
+      points: [
+        'Trunk/feature branching with pull-request reviews',
+        'Semantic release tags and changelog traceability',
+        'Secret scanning and .gitignore hygiene',
+        'Reproducible rollbacks and bisect debugging',
+        'Full ownership handover with zero lock-in',
+      ],
+    },
+    {
+      icon: 'bi-box-seam',
+      title: 'Docker',
+      description:
+        'Docker packages apps, runtimes, and dependencies into repeatable containers so local, staging, and production environments behave the same way. Multi-stage builds keep production images slim.',
+      points: [
+        'Multi-stage Dockerfiles for smaller images',
+        'Non-root runtime users and pinned base tags',
+        'Local compose stacks matching staging services',
+        'Deterministic builds across developer machines',
+        'Clean registry push in CI pipelines',
+      ],
+    },
+    {
+      icon: 'bi-diagram-2',
+      title: 'Kubernetes',
+      description:
+        'Kubernetes orchestrates multi-container workloads with rolling updates, self-healing pods, horizontal scaling, and namespace isolation when traffic demands cluster-level resilience.',
+      points: [
+        'Zero-downtime rolling deployments and rollbacks',
+        'Liveness/readiness probes and resource limits',
+        'Secret/ConfigMap isolation and RBAC policies',
+        'Ingress routing and autoscaling rules',
+        'Centralized cluster logs and metrics',
+      ],
+    },
+    {
+      icon: 'bi-cloud',
+      title: 'AWS',
+      description:
+        'AWS provides managed compute, object storage, relational databases, CDN edge delivery, and IAM boundaries billed directly under the client account.',
+      points: [
+        'IAM least-privilege roles and VPC isolation',
+        'Managed DB, object storage, and CDN distribution',
+        'Automated snapshots, alarms, and cost budgets',
+        'TLS certificates and WAF/edge protections',
+        'Direct client billing and account ownership',
+      ],
+    },
+    {
+      icon: 'bi-cloud-check',
+      title: 'Azure',
+      description:
+        'Azure aligns naturally with .NET, SQL Server, Entra ID SSO, and enterprise hybrid networks with centralized governance and compliance controls.',
+      points: [
+        'App Service / container hosting and Key Vault secrets',
+        'Entra ID authentication and enterprise RBAC',
+        'Managed SQL/PostgreSQL with backup policies',
+        'Application Insights telemetry and alerts',
+        'Direct client subscription billing',
+      ],
+    },
+    {
+      icon: 'bi-triangle',
+      title: 'Vercel',
+      description:
+        'Vercel streamlines frontend previews, edge caching, and Git-triggered deployments for marketing sites and web apps with instant rollback links for stakeholder review.',
+      points: [
+        'Per-PR/branch preview URLs for client sign-off',
+        'Edge CDN caching, compression, and custom domains',
+        'Environment-scoped build variables and rollbacks',
+        'Fast Git integration for continuous shipping',
+        'Direct client team and billing control',
       ],
     },
   ];
@@ -489,10 +684,13 @@ export class WebsiteDevelopmentComponent {
 
   readonly activeComparisonIndex = signal(0);
   readonly industriesProgress = signal(34);
+  readonly techStageProgress = signal(0);
   readonly openFaqIndex = signal<number | null>(0);
   readonly inquiryForm: FormGroup;
   readonly submitted = signal(false);
   readonly statusMessage = signal('');
+
+  private techRafId: number | null = null;
 
   constructor(private readonly fb: FormBuilder) {
     this.inquiryForm = this.fb.group({
@@ -507,6 +705,59 @@ export class WebsiteDevelopmentComponent {
       notes: ['', [Validators.required, Validators.minLength(10)]],
       consent: [false, Validators.requiredTrue],
     });
+  }
+
+  ngAfterViewInit(): void {
+    this.updateTechStage();
+  }
+
+  ngOnDestroy(): void {
+    if (this.techRafId !== null) {
+      cancelAnimationFrame(this.techRafId);
+      this.techRafId = null;
+    }
+  }
+
+  @HostListener('window:scroll')
+  @HostListener('window:resize')
+  onWindowScrollOrResize(): void {
+    if (this.techRafId !== null) return;
+    this.techRafId = requestAnimationFrame(() => {
+      this.techRafId = null;
+      this.updateTechStage();
+    });
+  }
+
+  private updateTechStage(): void {
+    const track = this.techTrack?.nativeElement;
+    if (!track) return;
+    const rect = track.getBoundingClientRect();
+    const vh = window.innerHeight || 1;
+    const scrollable = Math.max(1, track.offsetHeight - vh);
+    const raw = (0 - rect.top) / scrollable;
+    const clamped = Math.min(1, Math.max(0, raw));
+    this.techStageProgress.set(Number(clamped.toFixed(4)));
+  }
+
+  getTechCardStyle(index: number): Record<string, string> {
+    const total = this.stackGuides.length;
+    const p = this.techStageProgress();
+    const activeFloat = p * Math.max(1, total - 1);
+    const rel = index - activeFloat;
+    const dist = Math.abs(rel);
+    const side = index % 2 === 0 ? -1 : 1;
+
+    const opacity = dist > 2.2 ? 0 : Math.max(0, 1 - dist * 0.42);
+    const scale = Math.max(0.84, 1 - dist * 0.065);
+    const y = rel * 135;
+    const x = side * (dist * 36);
+
+    return {
+      opacity: opacity.toFixed(3),
+      transform: `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`,
+      zIndex: String(Math.round(50 - dist * 10)),
+      pointerEvents: dist < 0.65 ? 'auto' : 'none',
+    };
   }
 
   get activeComparisonTab(): ComparisonTabItem {
